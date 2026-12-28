@@ -55,7 +55,7 @@ footer a:hover{color:var(--fg)}
       <span class="rel-date">December 28, 2026</span>
     </div>
     <ul>
-      <li>Updated <code>296 Sherwood Rd</code> driveway from Boulder County's 2026 aerial imagery.</li>
+      <li><strong>Driveway &amp; Routing Update:</strong> Updated residential driveway alignment and offline routing from 2026 aerial imagery.</li>
     </ul>
   </section>
 
@@ -66,20 +66,10 @@ footer a:hover{color:var(--fg)}
     </div>
     <ul>
       <li><strong>Community &amp; Cistern Layer Toggles:</strong> Water sources now have two separate toggles with distinct icons. <strong>Community Cisterns</strong> (&ge;5,000 gal) shows a solid blue circle with a white W and is on by default. <strong>Cisterns</strong> (&lt;5,000 gal) shows a white circle with a blue W and is off by default. Draft sites and dry hydrants keep their own toggle.</li>
-      <li><strong>Full FirstDue NFPD Cistern Sync:</strong> NFPD cisterns went from 14 to 34, synced from FirstDue with verified capacities shown beside each icon. Cisterns without a recorded capacity show no gallon label on the map; tap one to see <em>Capacity: Unknown</em>.</li>
-      <li><strong>NWCG Pin Fills &amp; Shape Labels:</strong> NWCG pins fill solid with the chosen color in the Field Pin picker and on the map, and the Shape label shows the selected symbol name.</li>
-      <li><strong>Address Centering &amp; Missing Addresses:</strong> Old Town and district-wide address labels were checked against 2026 aerial imagery and building footprints and centered on their structures. Missing addresses were added, including <strong>187 E 2nd St</strong> and <strong>181 E 2nd St</strong> in the Roberts PUD and <strong>913 Haul Rd</strong>. <strong>190</strong> and <strong>192 E 3rd St</strong> now sit on their E 3rd St duplexes, and <strong>296 Sherwood Rd</strong> is centered on its newly built house.</li>
-      <li><strong>Building Footprint Cleanup:</strong> Removed stale or incorrect footprints, including four bogus rectangles over the Roberts PUD parking and patio areas and the footprint of the Sherwood Rd structure that burned in 2016. Added the traced roof of the rebuilt house at 296 Sherwood Rd.</li>
-    </ul>
-  </section>
-
-  <section class="rel">
-    <div class="rel-hd">
-      <h2>v1.2.1 (Build 18)</h2>
-      <span class="rel-date">December 28, 2026</span>
-    </div>
-    <ul>
-      <li><strong>Colored NWCG Pin Fills:</strong> NWCG pins (<em>ICP, S, H, DP, SZ, W, &times;</em>) now fill solid with your chosen color in both the Field Pin picker and on the map &mdash; Black is a solid black circle with crisp white lettering and a light ring, White stays classic white with black lettering, and Yellow uses dark lettering. The Shape label now shows the selected symbol name, and switching between <strong>Basic</strong> and <strong>NWCG</strong> auto-selects the first symbol of that tab so the label and highlight always match.</li>
+      <li><strong>Full Cistern Sync:</strong> Expanded mapped cisterns from 14 to 34 with verified capacities shown beside each icon. Cisterns without a recorded capacity show no gallon label on the map; tap one to see <em>Capacity: Unknown</em>.</li>
+      <li><strong>Colored NWCG Pin Fills &amp; Shape Labels:</strong> NWCG pins (<em>ICP, S, H, DP, SZ, W, &times;</em>) now fill solid with your chosen color in both the Field Pin picker and on the map (Black uses crisp white lettering with a light ring, White uses black lettering, and Yellow uses dark lettering). The Shape label now shows the selected symbol name, and switching between <strong>Basic</strong> and <strong>NWCG</strong> keeps the active selection in sync.</li>
+      <li><strong>Address Point Accuracy:</strong> Audited district address points against 2026 aerial imagery and parcel records, centered off-center labels onto their structures, and added newly verified addresses.</li>
+      <li><strong>Building Footprint Cleanup:</strong> Added newly constructed residential footprints from 2026 aerial imagery and removed stale or overlapping footprints.</li>
     </ul>
   </section>
 
@@ -90,7 +80,7 @@ footer a:hover{color:var(--fg)}
     </div>
     <ul>
       <li><strong>Live GeoPDF Framing Mode:</strong> Moved <em>Export GeoPDF</em> to its own row in the Tools menu with a live page-outline overlay so you can pan and zoom the map right inside the frame. Pick <strong>Portrait / Landscape</strong> and <strong>Letter (8.5×11) / Tabloid (11×17)</strong>, set an optional title, and export high-DPI georeferenced PDFs with exact 4-corner GPS bounds (hiding the live GPS dot so it never freezes onto printed/Avenza maps).</li>
-      <li><strong>Export Format App Hints:</strong> Added clear app-name hints under every export format — GeoJSON (<em>Wildfire Atlas, CalTopo, ArcGIS</em>), KMZ (<em>Avenza, ATAK/iTAK, Google Earth</em>), KML (<em>Google Earth, CalTopo, ArcGIS</em>), and GPX (<em>Gaia, OnX, Garmin GPS</em>).</li>
+      <li><strong>Export Format App Hints:</strong> Added clear app-name hints under every export format: GeoJSON (<em>Wildfire Atlas, CalTopo, ArcGIS</em>), KMZ (<em>Avenza, ATAK/iTAK, Google Earth</em>), KML (<em>Google Earth, CalTopo, ArcGIS</em>), and GPX (<em>Gaia, OnX, Garmin GPS</em>).</li>
       <li><strong>Battery &amp; Performance Pass:</strong> Added smart GPS background pause + 5m distance filter (keeping Locate Me and compass heading instant), exact dirty-check guards to eliminate redundant MapLibre layer reloads, and immediate high-DPI GeoPDF memory cleanup.</li>
       <li><strong>Visual &amp; Legal Polish:</strong> Matching charcoal (<code>#101318</code>) launch screen on iOS &amp; Android, updated IamIT, LLC Privacy Policy and clickable Account &amp; Sync footer links, crisp white Tools account icon, and cleaner mobile header spacing.</li>
     </ul>
