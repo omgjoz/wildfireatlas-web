@@ -205,9 +205,9 @@ footer a:hover{color:var(--fg)}
   <div class="gate-card">
     <img src="/mark.svg?v=121" alt="Wildfire Atlas">
     <h1>Brand Assets</h1>
-    <p>Enter the password to access print-ready vector files and color specs.</p>
+    <p>Enter the 4-digit PIN to access print-ready vector files and color specs.</p>
     <form class="gate-form" id="gate-form" autocomplete="off">
-      <input id="gate-input" type="password" placeholder="Password" autofocus required>
+      <input id="gate-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="Enter 4-digit PIN" autocomplete="off" autofocus required>
       <button type="submit">Unlock</button>
     </form>
     <div id="gate-err" role="alert"></div>
