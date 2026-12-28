@@ -2563,7 +2563,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
 (function () {
   'use strict';
   var ATLAS_VERSION = '1.2.1';
-  var ATLAS_BUILD = '17';
+  var ATLAS_BUILD = '18';
   var ATLAS_SYNC_CONFIG = {
     SUPABASE_URL: 'https://ibhjlpxakpalwapypkhz.supabase.co',
     SUPABASE_ANON_KEY: 'sb_publishable_Vuv-54W-ck9GpAhXvL2lrA_lNGX6qeq'
@@ -8648,12 +8648,18 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     var lbl = info[2];
     var fs = lbl.length >= 3 ? 9.5 : (lbl.length === 2 ? 11 : 13.5);
     var c = color || '#EF4444';
-    var borderCol = c.toUpperCase() === '#F8FAFC' ? '#334155' : c;
-    var txtCol = c.toUpperCase() === '#F8FAFC' ? '#0F172A' : (c.toUpperCase() === '#EAB308' ? '#854D0E' : c);
-    var halo = isMap ? '<circle cx="16" cy="16" r="14.5" fill="none" stroke="rgba(10,20,32,0.72)" stroke-width="2.4"/>' : '';
+    // Build 18: NWCG pins are SOLID filled with the chosen color (matches iOS).
+    // Black = solid black + white letters + light ring; White = white + black letters + dark ring;
+    // Yellow = dark letters; every other color = white letters. Thin contrasting outer ring.
+    var cu = c.toUpperCase();
+    var isWhite = cu === '#F8FAFC' || cu === '#FFFFFF';
+    var isBlack = cu === '#141414' || cu === '#111827' || cu === '#000000' || cu === '#111111';
+    var isYellow = cu === '#EAB308';
+    var fillCol = isBlack ? '#111827' : c;
+    var txtCol = (isWhite || isYellow) ? '#111827' : '#FFFFFF';
+    var ringCol = isBlack ? '#E5E7EB' : ((isWhite || isYellow) ? '#111827' : '#FFFFFF');
     return '<svg class="fp-shape fp-shape-' + info[0] + '" width="' + size + '" height="' + size + '" viewBox="0 0 32 32" aria-hidden="true">' +
-      halo +
-      '<circle cx="16" cy="16" r="13.2" fill="#FFFFFF" stroke="' + borderCol + '" stroke-width="2.8"/>' +
+      '<circle cx="16" cy="16" r="14" fill="' + fillCol + '" stroke="' + ringCol + '" stroke-width="1.6"/>' +
       '<text x="16" y="16.5" text-anchor="middle" dominant-baseline="central" font-family="system-ui,-apple-system,sans-serif" font-weight="800" font-size="' + fs + '" fill="' + txtCol + '">' + esc(lbl) + '</text>' +
       '</svg>';
   }
@@ -8710,7 +8716,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     var activeTab = tab || (clNwcgShapeInfo(sel) ? 'nwcg' : 'basic');
     var list = activeTab === 'nwcg' ? CL_NWCG_SHAPES : CL_BASIC_SHAPES;
     return '<div class="pc-lbl cl-ed-shape">' +
-      '<div class="cl-shape-hd"><span>Shape</span><div class="cl-shape-seg" role="tablist" aria-label="Pin symbol set">' +
+      '<div class="cl-shape-hd"><span class="cl-shape-name">' + esc(clShapeName(sel)) + '</span><div class="cl-shape-seg" role="tablist" aria-label="Pin symbol set">' +
         '<button type="button" class="cl-shape-tab' + (activeTab === 'basic' ? ' sel' : '') + '" data-cl-shptab="basic" role="tab" aria-selected="' + (activeTab === 'basic') + '">Basic</button>' +
         '<button type="button" class="cl-shape-tab' + (activeTab === 'nwcg' ? ' sel' : '') + '" data-cl-shptab="nwcg" role="tab" aria-selected="' + (activeTab === 'nwcg') + '">NWCG</button>' +
       '</div></div>' +
@@ -8728,6 +8734,8 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       tb.classList.toggle('sel', on);
       tb.setAttribute('aria-selected', on ? 'true' : 'false');
     });
+    var nm = ed.querySelector('.cl-shape-name');
+    if (nm) nm.textContent = clShapeName(clEditor.shape);
     var row = ed.querySelector('#cl-shapes-row');
     if (row) {
       row.innerHTML = list.map(function (s) {
@@ -8962,7 +8970,13 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       tb.addEventListener('click', function () {
         if (!clEditor) return;
         clEditor.shapeTab = tb.getAttribute('data-cl-shptab');
+        // Build 18: switching tabs auto-selects the first symbol of that tab so the
+        // label and highlighted button always match the active tab.
+        var curNwcg = !!clNwcgShapeInfo(clEditor.shape);
+        if (clEditor.shapeTab === 'nwcg' && !curNwcg) clEditor.shape = CL_NWCG_SHAPES[0][0];
+        else if (clEditor.shapeTab === 'basic' && curNwcg) clEditor.shape = 'circle';
         clRefreshShapePicker(ed);
+        if (clEditor.featId) renderPins();
       });
     });
     Array.prototype.forEach.call(ed.querySelectorAll('[data-cl-shape]'), function (b) {
