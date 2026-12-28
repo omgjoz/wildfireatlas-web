@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Brand Assets | Wildfire Atlas</title>
+<meta name="description" content="Print-ready vector and high-resolution brand assets for Wildfire Atlas.">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="/favicon.ico?v=charcoal-flame" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon.png?v=charcoal-flame" type="image/png" sizes="64x64">
+<link rel="icon" href="/icon.svg?v=charcoal-flame" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=charcoal-flame" sizes="180x180">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0b0d12;
+  --card:#121620;
+  --line:#232836;
+  --fg:#f5f5f7;
+  --muted:#98989d;
+  --accent:#FF7A1A;
+  --accent2:#DC2626;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.wrap{width:100%;max-width:920px;margin:0 auto;padding:0 24px}
+
+/* Password Gate */
+#gate{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:32px 20px;
+}
+.gate-card{
+  width:100%;
+  max-width:380px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:32px 28px;
+  text-align:center;
+}
+.gate-card img{width:52px;height:52px;object-fit:contain;margin-bottom:14px}
+.gate-card h1{margin:0 0 6px;font-size:22px;font-weight:650;letter-spacing:-0.02em}
+.gate-card p{margin:0 0 22px;color:var(--muted);font-size:14px}
+.gate-form{display:flex;flex-direction:column;gap:12px}
+.gate-form input{
+  width:100%;
+  height:44px;
+  padding:0 14px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:#0b0d12;
+  color:var(--fg);
+  font-size:15px;
+  outline:none;
+}
+.gate-form input:focus{border-color:var(--accent)}
+.gate-form button{
+  height:44px;
+  border-radius:10px;
+  border:none;
+  background:var(--fg);
+  color:#0b0d12;
+  font-weight:650;
+  font-size:15px;
+  cursor:pointer;
+}
+.gate-form button:hover{opacity:.88}
+#gate-err{min-height:18px;margin-top:8px;font-size:13px;color:#f87171}
+
+/* Protected Content */
+#content{display:none;flex:1;flex-direction:column}
+#content.unlocked{display:flex}
+header{padding:36px 0 22px;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.back{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:15px;color:var(--muted)}
+.back:hover{color:var(--fg)}
+.back img{width:26px;height:26px;object-fit:contain}
+.lock-btn{
+  background:transparent;
+  border:1px solid var(--line);
+  color:var(--muted);
+  border-radius:980px;
+  padding:6px 14px;
+  font-size:13px;
+  cursor:pointer;
+}
+.lock-btn:hover{color:var(--fg);border-color:#3a4256}
+main{flex:1;padding:38px 0 64px}
+h1.page-title{margin:0 0 8px;font-size:clamp(28px,5vw,40px);line-height:1.1;letter-spacing:-0.025em;font-weight:650}
+.sub{margin:0 0 36px;color:var(--muted);font-size:16px;max-width:640px}
+section{margin-bottom:44px}
+section h2{margin:0 0 6px;font-size:20px;font-weight:650;letter-spacing:-0.015em}
+section .desc{margin:0 0 18px;color:var(--muted);font-size:14px}
+
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:16px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+.preview{
+  height:190px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:28px;
+}
+.preview.dark{background:#101318}
+.preview.checker{
+  background-color:#151923;
+  background-image:
+    linear-gradient(45deg,#1d2330 25%,transparent 25%),
+    linear-gradient(-45deg,#1d2330 25%,transparent 25%),
+    linear-gradient(45deg,transparent 75%,#1d2330 75%),
+    linear-gradient(-45deg,transparent 75%,#1d2330 75%);
+  background-size:20px 20px;
+  background-position:0 0,0 10px,10px -10px,-10px 0;
+}
+.preview.light{background:#f3f4f6}
+.preview img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.preview.icon-prev img{width:128px;height:128px;border-radius:28px;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+.card-body{padding:18px 20px 20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px;flex:1}
+.card-body h3{margin:0;font-size:16px;font-weight:600}
+.card-body p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.45}
+.dl-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:7px 13px;
+  border-radius:980px;
+  background:#1c2230;
+  border:1px solid #2c3447;
+  color:var(--fg);
+  font-size:13px;
+  font-weight:600;
+  text-decoration:none;
+  transition:background .15s ease,border-color .15s ease;
+}
+.pill:hover{background:#262e40;border-color:#44506b}
+
+/* Color Swatches */
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.swatch{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:transform .12s ease,border-color .15s ease;
+  text-align:left;
+  padding:0;
+  color:inherit;
+  font:inherit;
+}
+.swatch:hover{transform:translateY(-2px);border-color:#3a4256}
+.swatch-chip{height:84px;width:100%}
+.swatch-meta{padding:12px 14px}
+.swatch-name{font-size:14px;font-weight:650;margin-bottom:2px}
+.swatch-hex{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:13px;color:var(--muted)}
+.swatch-role{font-size:12px;color:var(--muted);margin-top:4px}
+
+footer{padding:24px 0 34px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;border-top:1px solid var(--line);padding-top:20px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--fg)}
+
+@media (max-width:680px){
+  .grid-2{grid-template-columns:1fr}
+  .preview{height:160px;padding:22px}
+}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <div class="gate-card">
+    <img src="/mark.svg?v=121" alt="Wildfire Atlas">
+    <h1>Brand Assets</h1>
+    <p>Enter the password to access print-ready vector files and color specs.</p>
+    <form class="gate-form" id="gate-form" autocomplete="off">
+      <input id="gate-input" type="password" placeholder="Password" autofocus required>
+      <button type="submit">Unlock</button>
+    </form>
+    <div id="gate-err" role="alert"></div>
+  </div>
+</div>
+
+<div id="content">
+  <header>
+    <div class="wrap">
+      <a class="back" href="/"><img src="/mark.svg?v=121" alt=""><span>Wildfire Atlas</span></a>
+      <button class="lock-btn" id="lock-btn" type="button">Lock</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1 class="page-title">Brand &amp; Print Assets</h1>
+    <p class="sub">Print-ready vector files (SVG &amp; PDF) and high-resolution transparent PNGs for hats, PVC patches, embroidery, screen printing, and apparel.</p>
+
+    <section>
+      <h2>Arrow Mark</h2>
+      <p class="desc">Faceted titanium-silver and flame-orange/ember-red compass arrow with a 100% transparent background and zero bounding box. Ideal for Richardson 112 hats, PVC patches, embroidery digitizing, and decals.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="preview checker">
+            <img src="/brand/wildfire-atlas-mark.svg" alt="Wildfire Atlas Arrow Mark">
+          </div>
+          <div class="card-body">
+            <h3>Primary Arrow Mark (Transparent)</h3>
+            <p>Centered 1024&times;1024 vector viewBox plus a 3000&times;3000 RGBA PNG for print shops.</p>
+            <div class="dl-row">
+              <a class="pill" href="/brand/wildfire-atlas-mark.svg" download>SVG</a>
+              <a class="pill" href="/brand/wildfire-atlas-mark.pdf" download>PDF (Vector)</a>
+              <a class="pill" href="/brand/wildfire-atlas-mark-3000.png" download>PNG 3000&times;3000</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="preview dark icon-prev">
+            <img src="/brand/wildfire-atlas-icon-1024.png" alt="Wildfire Atlas App Icon">
+          </div>
+          <div class="card-body">
+            <h3>Full App Icon (Charcoal + Topo)</h3>
+            <p>Official square charcoal-topo app icon for digital badges, stickers, and press kits.</p>
+            <div class="dl-row">
+              <a class="pill" href="/brand/wildfire-atlas-icon.svg" download>SVG</a>
+              <a class="pill" href="/brand/wildfire-atlas-icon-1024.png" download>PNG 1024&times;1024</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Full Horizontal Lockups</h2>
+      <p class="desc">Arrow mark paired with the Wildfire Atlas wordmark on a transparent background. Use the light-text lockup on charcoal, black, or navy garments and the dark-text lockup on white, heather gray, or light garments.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="preview dark">
+            <img src="/brand/wildfire-atlas-lockup-dark.svg" alt="Wildfire Atlas Lockup for Dark Backgrounds">
+          </div>
+          <div class="card-body">
+            <h3>For Dark Hats &amp; Shirts</h3>
+            <p>White wordmark (<code>#F8FAFC</code>) on transparent background.</p>
+            <div class="dl-row">
+              <a class="pill" href="/brand/wildfire-atlas-lockup-dark.svg" download>SVG</a>
+              <a class="pill" href="/brand/wildfire-atlas-lockup-dark.pdf" download>PDF (Vector)</a>
+              <a class="pill" href="/brand/wildfire-atlas-lockup-dark.png" download>PNG 3520&times;880</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="preview light">
+            <img src="/brand/wildfire-atlas-lockup-light.svg" alt="Wildfire Atlas Lockup for Light Backgrounds">
+          </div>
+          <div class="card-body">
+            <h3>For Light Shirts &amp; Print</h3>
+            <p>Charcoal wordmark (<code>#101318</code>) on transparent background.</p>
+            <div class="dl-row">
+              <a class="pill" href="/brand/wildfire-atlas-lockup-light.svg" download>SVG</a>
+              <a class="pill" href="/brand/wildfire-atlas-lockup-light.pdf" download>PDF (Vector)</a>
+              <a class="pill" href="/brand/wildfire-atlas-lockup-light.png" download>PNG 3520&times;880</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Brand Color Swatches</h2>
+      <p class="desc">Click any swatch to copy its hex code for thread, PVC mold, or ink matching.</p>
+      <div class="swatches">
+        <button class="swatch" type="button" data-hex="#101318">
+          <div class="swatch-chip" style="background:#101318;border-bottom:1px solid #232836"></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">Charcoal</div>
+            <div class="swatch-hex">#101318</div>
+            <div class="swatch-role">Background / Dark Text</div>
+          </div>
+        </button>
+        <button class="swatch" type="button" data-hex="#FF7A1A">
+          <div class="swatch-chip" style="background:#FF7A1A"></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">Flame Orange</div>
+            <div class="swatch-hex">#FF7A1A</div>
+            <div class="swatch-role">Right Upper Facet</div>
+          </div>
+        </button>
+        <button class="swatch" type="button" data-hex="#DC2626">
+          <div class="swatch-chip" style="background:#DC2626"></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">Ember Red</div>
+            <div class="swatch-hex">#DC2626</div>
+            <div class="swatch-role">Right Lower Facet</div>
+          </div>
+        </button>
+        <button class="swatch" type="button" data-hex="#E2E8F0">
+          <div class="swatch-chip" style="background:#E2E8F0"></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">Titanium Silver (Light)</div>
+            <div class="swatch-hex">#E2E8F0</div>
+            <div class="swatch-role">Left Upper Facet</div>
+          </div>
+        </button>
+        <button class="swatch" type="button" data-hex="#6B7280">
+          <div class="swatch-chip" style="background:#6B7280"></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">Titanium Silver (Shadow)</div>
+            <div class="swatch-hex">#6B7280</div>
+            <div class="swatch-role">Left Lower Facet</div>
+          </div>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Wildfire Atlas &middot; Built by <a href="https://iamit.app/">IamIT, LLC</a></span>
+      <span>Private Brand Kit</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var EXPECTED = "60596749923ff56525b0a7e4df87160eb24d2f5ccc2502479db032751e1179d1";
+  var KEY = "wa_brand_unlocked_v1";
+  var gate = document.getElementById("gate");
+  var content = document.getElementById("content");
+  var form = document.getElementById("gate-form");
+  var input = document.getElementById("gate-input");
+  var err = document.getElementById("gate-err");
+  var lockBtn = document.getElementById("lock-btn");
+
+  function showUnlocked(){
+    gate.style.display = "none";
+    content.classList.add("unlocked");
+  }
+  function showLocked(){
+    content.classList.remove("unlocked");
+    gate.style.display = "flex";
+    input.value = "";
+    err.textContent = "";
+    input.focus();
+  }
+  async function sha256Hex(str){
+    var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2,"0"); }).join("");
+  }
+
+  try {
+    if (localStorage.getItem(KEY) === EXPECTED) showUnlocked();
+  } catch (e) {}
+
+  form.addEventListener("submit", async function(ev){
+    ev.preventDefault();
+    err.textContent = "";
+    var h = await sha256Hex(input.value);
+    if (h === EXPECTED) {
+      try { localStorage.setItem(KEY, EXPECTED); } catch (e) {}
+      showUnlocked();
+    } else {
+      err.textContent = "Incorrect password.";
+      input.select();
+    }
+  });
+
+  lockBtn.addEventListener("click", function(){
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    showLocked();
+  });
+
+  document.querySelectorAll(".swatch").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var hex = btn.getAttribute("data-hex");
+      var el = btn.querySelector(".swatch-hex");
+      if (navigator.clipboard) navigator.clipboard.writeText(hex).catch(function(){});
+      el.textContent = "Copied " + hex;
+      setTimeout(function(){ el.textContent = hex; }, 1200);
+    });
+  });
+})();
+</script>
+</body>
+</html>
