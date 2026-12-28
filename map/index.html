@@ -46,6 +46,13 @@ html body #agency-gate input.ag-password:focus-visible{outline:none}
 html body #agency-gate .ag-footer{margin:28px 0 0;text-align:center;font-size:14px;color:var(--ag-muted)}
 html body #agency-gate .ag-footer a{color:var(--ag-muted);text-decoration:none;border-radius:6px}
 html body #agency-gate .ag-footer a:hover{color:var(--ag-fg);text-decoration:underline;text-underline-offset:3px}
+html body #agency-gate .ag-seal{display:block;flex:none;width:36px;height:36px;border-radius:50%;object-fit:cover}
+html body #agency-gate a.ag-add{display:flex;align-items:center;gap:14px;width:100%;margin:0;padding:13px 18px;border:1px dashed color-mix(in srgb,var(--ag-muted) 40%,transparent);border-radius:16px;background:transparent;color:var(--ag-muted);text-decoration:none;line-height:1.35;transition:background .15s ease,border-color .15s ease}
+html body #agency-gate a.ag-add:hover{background:var(--ag-soft);border-color:var(--ag-muted)}
+html body #agency-gate .ag-add-icon{display:flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;color:var(--ag-muted)}
+html body #agency-gate .ag-add-icon svg{display:block;width:30px;height:30px}
+html body #agency-gate .ag-add .ag-name{font-size:15px;font-weight:500}
+html body #agency-gate .ag-add .ag-subtitle{font-size:13px;overflow-wrap:anywhere;text-wrap:balance}
 @keyframes ag-enter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-color-scheme:dark){
  html.wa-locked,html.wa-locked body{background:#0b0d12!important}
@@ -56,6 +63,8 @@ html body #agency-gate .ag-footer a:hover{color:var(--ag-fg);text-decoration:und
  html body #agency-gate .ag-brand img{width:44px;height:44px;border-radius:11px}
  html body #agency-gate h1{font-size:29px}
  html body #agency-gate .ag-option{padding:15px 16px}
+ html body #agency-gate a.ag-add{padding:12px 16px;gap:12px}
+ html body #agency-gate .ag-option{gap:12px}
 }
 @media(prefers-reduced-motion:reduce){
  html body #agency-gate,html body #agency-gate *{transition:none!important;animation:none!important}
@@ -269,6 +278,16 @@ html body #agency-gate .ag-footer a:hover{color:var(--ag-fg);text-decoration:und
       check.setAttribute('aria-hidden', 'true');
       check.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>';
       label.appendChild(radio);
+      if (agency.id === 'nfpd') {
+        var seal = document.createElement('img');
+        seal.className = 'ag-seal';
+        seal.src = './seal.webp';
+        seal.width = 36;
+        seal.height = 36;
+        seal.alt = '';
+        seal.decoding = 'async';
+        label.appendChild(seal);
+      }
       label.appendChild(text);
       label.appendChild(check);
       list.appendChild(label);
@@ -284,6 +303,14 @@ html body #agency-gate .ag-footer a:hover{color:var(--ag-fg);text-decoration:und
         window.setTimeout(function () { if (locked) input.focus({ preventScroll: true }); }, 0);
       });
     });
+
+    var addAgency = document.createElement('a');
+    addAgency.className = 'ag-add';
+    addAgency.href = 'mailto:support@wildfireatlas.app?subject=Wildfire%20Atlas%20Agency%20Setup';
+    addAgency.innerHTML = '<span class="ag-add-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2l5 3 5-3-3.5 8.5L22 7l-3 5 3 5-8.5-3.5L17 22l-5-3-5 3 3.5-8.5L2 17l3-5-3-5 8.5 3.5z"/></svg></span><span class="ag-text"><span class="ag-name">Add your agency</span><span class="ag-subtitle">Contact support@wildfireatlas.app to onboard your district</span></span>';
+    var nfpd = list.querySelector('input[value="nfpd"]');
+    if (nfpd) nfpd.parentNode.insertAdjacentElement('afterend', addAgency);
+    else list.appendChild(addAgency);
 
     input.addEventListener('input', clearError);
     form.addEventListener('submit', async function (e) {
