@@ -9,9 +9,11 @@
 <meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://wildfireatlas.app/privacy.html">
 <link rel="icon" href="/favicon.ico?v=charcoal-flame" sizes="16x16 32x32 48x48"><link rel="icon" href="/favicon.png?v=charcoal-flame" type="image/png" sizes="64x64"><link rel="icon" href="/favicon-32x32.png?v=charcoal-flame" type="image/png" sizes="32x32"><link rel="icon" href="/icon.svg?v=charcoal-flame" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=charcoal-flame" sizes="180x180">
+<script>(function(){var k='wa_theme',r=document.documentElement,m=window.matchMedia('(prefers-color-scheme: dark)'),chosen=null;try{chosen=localStorage.getItem(k)}catch(e){}function valid(t){return t==='light'||t==='dark'}if(!valid(chosen))chosen=null;function apply(){var t=chosen||(m.matches?'dark':'light');r.setAttribute('data-theme',t);var a=document.querySelectorAll('meta[name="theme-color"]');for(var i=0;i<a.length;i++)a[i].setAttribute('content',t==='dark'?'#0b0d12':'#ffffff')}apply();function change(){apply()}if(m.addEventListener)m.addEventListener('change',change);else if(m.addListener)m.addListener(change);window.addEventListener('storage',function(e){if(e.key===k||e.key===null){chosen=valid(e.newValue)?e.newValue:null;apply()}});window.addEventListener('pageshow',function(e){if(e.persisted){try{var t=localStorage.getItem(k);chosen=valid(t)?t:null}catch(err){}apply()}});document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.theme-toggle');if(!b)return;chosen=r.getAttribute('data-theme')==='dark'?'light':'dark';try{localStorage.setItem(k,chosen)}catch(err){}apply()})})();</script>
 <style>
-:root{color-scheme:light dark;--bg:#ffffff;--fg:#1d1d1f;--muted:#6e6e73;--line:#e5e5ea;--soft:#f5f5f7}
-@media (prefers-color-scheme:dark){:root{--bg:#0b0d12;--fg:#f5f5f7;--muted:#98989d;--line:#262a33;--soft:#151821}}
+:root{color-scheme:light;--bg:#ffffff;--fg:#1d1d1f;--muted:#6e6e73;--line:#e5e5ea;--soft:#f5f5f7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b0d12;--fg:#f5f5f7;--muted:#98989d;--line:#262a33;--soft:#151821}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b0d12;--fg:#f5f5f7;--muted:#98989d;--line:#262a33;--soft:#151821}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -33,12 +35,22 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
 footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
 footer a{text-decoration:none}
 footer a:hover{color:var(--fg)}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;flex:0 0 34px;width:34px;height:34px;margin:0;padding:0;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--muted);cursor:pointer;transition:background-color .15s ease,color .15s ease,border-color .15s ease;-webkit-tap-highlight-color:transparent}
+.theme-toggle:hover{background:var(--soft);color:var(--fg)}
+.theme-toggle:focus-visible{outline:2px solid #F29124;outline-offset:3px;border-radius:50%}
+.theme-toggle svg{display:block;width:17px;height:17px}
+.theme-toggle .theme-sun{display:none}
+:root[data-theme="dark"] .theme-toggle .theme-moon{display:none}
+:root[data-theme="dark"] .theme-toggle .theme-sun{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .theme-toggle .theme-moon{display:none}:root:not([data-theme="light"]) .theme-toggle .theme-sun{display:block}}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
     <a class="back" href="/"><img src="/mark.svg?v=121" alt=""><span>Wildfire Atlas</span></a>
+    <button class="theme-toggle" type="button" aria-label="Toggle light or dark mode" title="Toggle light or dark mode"><svg class="theme-moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg><svg class="theme-sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
   </div>
 </header>
 <main class="wrap">
