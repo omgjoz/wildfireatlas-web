@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Changelog | Wildfire Atlas</title>
+<meta name="description" content="Release notes for Wildfire Atlas across iOS, iPad, Mac, Android, and Web.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://wildfireatlas.app/changelog.html">
+<link rel="icon" href="/favicon.ico?v=charcoal-flame" sizes="16x16 32x32 48x48"><link rel="icon" href="/favicon.png?v=charcoal-flame" type="image/png" sizes="64x64"><link rel="icon" href="/favicon-32x32.png?v=charcoal-flame" type="image/png" sizes="32x32"><link rel="icon" href="/icon.svg?v=charcoal-flame" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=charcoal-flame" sizes="180x180">
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--fg:#1d1d1f;--muted:#6e6e73;--line:#e5e5ea;--soft:#f5f5f7}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0d12;--fg:#f5f5f7;--muted:#98989d;--line:#262a33;--soft:#151821}}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{width:100%;max-width:740px;margin:0 auto;padding:0 24px}
+header{padding:36px 0 24px;border-bottom:1px solid var(--line)}
+.back{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:15px;color:var(--muted)}
+.back:hover{color:var(--fg)}
+.back img{width:26px;height:26px;object-fit:contain}
+main{flex:1;padding:36px 0 56px}
+h1{margin:0 0 6px;font-size:clamp(28px,5vw,38px);line-height:1.12;letter-spacing:-0.02em}
+.sub{margin:0 0 32px;color:var(--muted);font-size:15px}
+.rel{padding:24px 0;border-top:1px solid var(--line)}
+.rel:first-of-type{border-top:none;padding-top:4px}
+.rel-hd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:10px}
+.rel h2{margin:0;font-size:21px;letter-spacing:-0.015em}
+.rel-date{color:var(--muted);font-size:14px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.9em;background:var(--soft);padding:1px 6px;border-radius:5px}
+footer{padding:24px 0 36px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:20px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--fg)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="back" href="/"><img src="/mark.svg?v=121" alt=""><span>Wildfire Atlas</span></a>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Changelog</h1>
+  <p class="sub">Release notes across iOS, iPad, Mac, Android, and Web.</p>
+
+  <section class="rel">
+    <div class="rel-hd">
+      <h2>v1.2.1 (Build 17)</h2>
+      <span class="rel-date">December 28, 2026</span>
+    </div>
+    <ul>
+      <li><strong>Live GeoPDF Framing Mode:</strong> Moved <em>Export GeoPDF</em> to its own row in the Tools menu with a live page-outline overlay so you can pan and zoom the map right inside the frame. Pick <strong>Portrait / Landscape</strong> and <strong>Letter (8.5×11) / Tabloid (11×17)</strong>, set an optional title, and export high-DPI georeferenced PDFs with exact 4-corner GPS bounds (hiding the live GPS dot so it never freezes onto printed/Avenza maps).</li>
+      <li><strong>Export Format App Hints:</strong> Added clear app-name hints under every export format — GeoJSON (<em>Wildfire Atlas, CalTopo, ArcGIS</em>), KMZ (<em>Avenza, ATAK/iTAK, Google Earth</em>), KML (<em>Google Earth, CalTopo, ArcGIS</em>), and GPX (<em>Gaia, OnX, Garmin GPS</em>).</li>
+      <li><strong>Battery &amp; Performance Pass:</strong> Added smart GPS background pause + 5m distance filter (keeping Locate Me and compass heading instant), exact dirty-check guards to eliminate redundant MapLibre layer reloads, and immediate high-DPI GeoPDF memory cleanup.</li>
+      <li><strong>Visual &amp; Legal Polish:</strong> Matching charcoal (<code>#101318</code>) launch screen on iOS &amp; Android, updated IamIT, LLC Privacy Policy and clickable Account &amp; Sync footer links, crisp white Tools account icon, and cleaner mobile header spacing.</li>
+    </ul>
+  </section>
+
+  <section class="rel">
+    <div class="rel-hd">
+      <h2>v1.2.0 (Build 16)</h2>
+      <span class="rel-date">December 27, 2026</span>
+    </div>
+    <ul>
+      <li><strong>New Charcoal + Flame App Icon:</strong> Updated app icon across iOS, iPad, Mac, Android, and Web, plus an optional Nederland Fire alternate icon in Account &amp; Sync.</li>
+      <li><strong>First-Launch Onboarding &amp; Active Agency Switcher:</strong> Clean Sign In / Continue Offline welcome flow and fast agency switching.</li>
+      <li><strong>Incidents &amp; Read-Only Viewer Links:</strong> Group tactical layers under an Incident and share short revocable viewer links (<code>wildfireatlas.app/i/&lt;code&gt;</code>).</li>
+      <li><strong>Multi-Format Export &amp; Direct File Open:</strong> Export and open GeoJSON, KMZ, KML, GPX, and GeoPDF files directly in Wildfire Atlas.</li>
+      <li><strong>Reordered Tools Menu:</strong> Streamlined Tools menu for faster field access.</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Built by <a href="https://iamit.app/">IamIT, LLC</a></span>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/support.html">Support</a>
+      <a href="/privacy.html">Privacy Policy</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

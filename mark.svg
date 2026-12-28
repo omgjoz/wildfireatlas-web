@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="190 148 644 684">
+  <defs>
+    <linearGradient id="lu" gradientUnits="userSpaceOnUse" x1="512" y1="162" x2="330" y2="816"><stop offset="0" stop-color="#F8FAFC"/><stop offset="0.55" stop-color="#C9D0DA"/><stop offset="1" stop-color="#8A93A1"/></linearGradient>
+    <linearGradient id="ll" gradientUnits="userSpaceOnUse" x1="360" y1="600" x2="300" y2="816"><stop offset="0" stop-color="#7A8391"/><stop offset="1" stop-color="#4B5361"/></linearGradient>
+    <linearGradient id="ru" gradientUnits="userSpaceOnUse" x1="512" y1="162" x2="700" y2="816"><stop offset="0" stop-color="#FF9A3D"/><stop offset="0.45" stop-color="#FF7A1A"/><stop offset="1" stop-color="#F4511E"/></linearGradient>
+    <linearGradient id="rl" gradientUnits="userSpaceOnUse" x1="660" y1="600" x2="720" y2="816"><stop offset="0" stop-color="#DC2626"/><stop offset="1" stop-color="#B91C1C"/></linearGradient>
+  </defs>
+  <polygon points="512,162 208,816 512,536" fill="url(#lu)"/>
+  <polygon points="208,816 512,669 512,536" fill="url(#ll)"/>
+  <polygon points="512,162 816,816 512,536" fill="url(#ru)"/>
+  <polygon points="816,816 512,669 512,536" fill="url(#rl)"/>
+</svg>
