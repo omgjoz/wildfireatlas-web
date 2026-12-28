@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.wildfireatlas",
+      "sha256_cert_fingerprints": [
+        "7B:87:2F:13:5E:12:2A:CA:9A:EC:F3:9A:AC:66:99:34:C7:17:CA:58:26:8B:84:8D:9A:A6:FA:D4:C0:98:3E:33"
+      ]
+    }
+  }
+]

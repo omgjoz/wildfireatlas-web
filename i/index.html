@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wildfire Atlas — Incident Viewer</title>
+<style>body{margin:0;background:#11161f;color:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center;padding:24px}</style>
+<script>
+(function(){
+  var m = /^\/i\/([a-z0-9_-]+)/i.exec(window.location.pathname || '');
+  if (m && m[1]) {
+    window.location.replace('/map/#incident=' + encodeURIComponent(m[1]));
+  } else {
+    window.location.replace('/map/');
+  }
+})();
+</script>
+</head>
+<body><p>Opening Incident in Wildfire Atlas…</p></body>
+</html>
