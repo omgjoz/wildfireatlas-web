@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Wildfire Atlas — Next Build &amp; Roadmap</title>
+<meta name="description" content="Private planning notes for Wildfire Atlas.">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="/favicon.ico?v=charcoal-flame" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon.png?v=charcoal-flame" type="image/png" sizes="64x64">
+<link rel="icon" href="/icon.svg?v=charcoal-flame" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=charcoal-flame" sizes="180x180">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0b0d12;
+  --card:#121620;
+  --line:#232836;
+  --fg:#f5f5f7;
+  --muted:#98989d;
+  --accent:#FF7A1A;
+  --accent2:#DC2626;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.wrap{width:100%;max-width:920px;margin:0 auto;padding:0 24px}
+
+/* Password Gate */
+#gate{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:32px 20px;
+}
+.gate-card{
+  width:100%;
+  max-width:380px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:32px 28px;
+  text-align:center;
+}
+.gate-card img{width:52px;height:52px;object-fit:contain;margin-bottom:14px}
+.gate-card h1{margin:0 0 6px;font-size:22px;font-weight:650;letter-spacing:-0.02em}
+.gate-card p{margin:0 0 22px;color:var(--muted);font-size:14px}
+.gate-form{display:flex;flex-direction:column;gap:12px}
+.gate-form input{
+  width:100%;
+  height:44px;
+  padding:0 14px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:#0b0d12;
+  color:var(--fg);
+  font-size:15px;
+  outline:none;
+}
+.gate-form input:focus{border-color:var(--accent)}
+.gate-form button{
+  height:44px;
+  border-radius:10px;
+  border:none;
+  background:var(--fg);
+  color:#0b0d12;
+  font-weight:650;
+  font-size:15px;
+  cursor:pointer;
+}
+.gate-form button:hover{opacity:.88}
+#gate-err{min-height:18px;margin-top:8px;font-size:13px;color:#f87171}
+
+/* Protected Content */
+#content{display:none;flex:1;flex-direction:column}
+#content.unlocked{display:flex}
+header{padding:36px 0 22px;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.back{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:15px;color:var(--muted)}
+.back:hover{color:var(--fg)}
+.back img{width:26px;height:26px;object-fit:contain}
+.lock-btn{
+  background:transparent;
+  border:1px solid var(--line);
+  color:var(--muted);
+  border-radius:980px;
+  padding:6px 14px;
+  font-size:13px;
+  cursor:pointer;
+}
+.lock-btn:hover{color:var(--fg);border-color:#3a4256}
+main{flex:1;padding:38px 0 64px}
+h1.page-title{margin:0 0 8px;font-size:clamp(28px,5vw,40px);line-height:1.1;letter-spacing:-0.025em;font-weight:650}
+.sub{margin:0 0 36px;color:var(--muted);font-size:16px;max-width:640px}
+section{margin-bottom:44px}
+section h2{margin:0 0 6px;font-size:20px;font-weight:650;letter-spacing:-0.015em}
+section .desc{margin:0 0 18px;color:var(--muted);font-size:14px}
+
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:16px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+
+.roadmap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.roadmap .card{padding:24px;gap:14px;min-width:0}
+.roadmap .wide{grid-column:1/-1}
+.card-top{display:flex;align-items:flex-start;gap:12px}
+.num{
+  flex:0 0 28px;height:28px;border-radius:8px;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:rgba(255,122,26,.12);color:var(--accent);
+  font-size:13px;font-weight:700;margin-top:1px;
+}
+h3{margin:0;font-size:18px;line-height:1.35;font-weight:650;letter-spacing:-0.01em}
+h4{margin:0 0 8px;font-size:16px;font-weight:650}
+.card p{margin:0;color:#c7c7cc;font-size:15px}
+strong{color:var(--fg);font-weight:600}
+ul{margin:0;padding-left:20px;color:#c7c7cc;font-size:15px}
+li{margin-bottom:12px;padding-left:3px}
+li:last-child{margin-bottom:0}
+li ul{margin-top:10px}
+li li{margin-bottom:10px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:#1c2230;padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 36px;color:var(--muted);font-size:15px}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:980px;background:#1c2230;border:1px solid #2c3447;color:var(--fg);font-size:13px;font-weight:600}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.section-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.section-hd h2{margin:0}
+.section-hd h2 code{color:var(--accent);background:transparent;padding:0;font-size:inherit}
+.flame{height:3px;width:48px;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));margin-bottom:20px}
+.packs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pack{background:#0e1118;border:1px solid var(--line);border-radius:12px;padding:18px}
+.pack-size{display:block;color:var(--accent);font-size:14px;font-weight:650;margin-bottom:10px}
+.gate-form #gate-input{height:60px;text-align:center;font-size:28px;letter-spacing:.5em;padding:0 0 0 .5em;font-variant-numeric:tabular-nums}
+.gate-form #gate-input::placeholder{font-size:16px;letter-spacing:0}
+.gate-form button{height:48px;background:var(--accent);color:#0b0d12}
+.gate-back{display:block;margin-top:14px;color:var(--muted);font-size:14px;text-decoration:none}
+.gate-back:hover{color:var(--fg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+footer{padding:24px 0 34px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;border-top:1px solid var(--line);padding-top:20px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--fg)}
+@media (max-width:680px){
+  .wrap{padding:0 16px}
+  header{padding:20px 0 16px}
+  main{padding:28px 0 40px}
+  .roadmap,.packs{grid-template-columns:1fr}
+  .roadmap .card{padding:20px}
+  .gate-card{padding:28px 20px}
+}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <div class="gate-card">
+    <img src="/mark.svg?v=121" alt="Wildfire Atlas">
+    <h1>Wildfire Atlas Roadmap</h1>
+    <p id="gate-desc">Enter your 4-digit PIN to view private planning notes.</p>
+    <form class="gate-form" id="gate-form" autocomplete="off">
+      <input id="gate-input" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" enterkeyhint="go" placeholder="4-digit PIN" aria-label="4-digit PIN" aria-describedby="gate-desc gate-err" autocapitalize="off" autocorrect="off" spellcheck="false" autofocus required>
+      <button type="submit">Unlock</button>
+    </form>
+    <div id="gate-err" role="alert"></div>
+    <a class="gate-back" href="/changelog.html">&larr; Back to Changelog</a>
+    <noscript><p style="margin-top:14px">Enable JavaScript to unlock this page.</p></noscript>
+  </div>
+</div>
+
+<div id="content">
+  <header>
+    <div class="wrap">
+      <a class="back" href="/"><img src="/mark.svg?v=121" alt=""><span>Wildfire Atlas</span></a>
+      <button class="lock-btn" id="lock-btn" type="button">Lock</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="roadmap-main"></main>
+
+  <footer>
+    <div class="wrap">
+      <span>Wildfire Atlas &middot; Built by <a href="https://iamit.app/">IamIT, LLC</a></span>
+      <a href="/changelog.html">Back to Changelog</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var EXPECTED = "b56e59e3e3ea61711b844fd3410e00ee164ed39b78807a2ec6fc6ac136240940";
+  var KEY = "wa_roadmap_unlocked_v1";
+  var PAYLOAD = {"salt": "rE+fM6Ypa0O4Vh4nvEpHQA==", "iv": "8A5SD08xkkM0fX4P", "iterations": 150000, "data": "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"};
+  var gate = document.getElementById("gate");
+  var content = document.getElementById("content");
+  var main = document.getElementById("roadmap-main");
+  var form = document.getElementById("gate-form");
+  var input = document.getElementById("gate-input");
+  var err = document.getElementById("gate-err");
+  var lockBtn = document.getElementById("lock-btn");
+  var busy = false;
+  var generation = 0;
+
+  function fromB64(s){
+    return Uint8Array.from(atob(s), function(c){ return c.charCodeAt(0); });
+  }
+  function toB64(buf){
+    return btoa(String.fromCharCode.apply(null, Array.from(new Uint8Array(buf))));
+  }
+  async function sha256Hex(str){
+    var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2,"0"); }).join("");
+  }
+  async function deriveKey(pin){
+    var material = await crypto.subtle.importKey("raw", new TextEncoder().encode(pin), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey(
+      {name:"PBKDF2", salt:fromB64(PAYLOAD.salt), iterations:PAYLOAD.iterations, hash:"SHA-256"},
+      material, {name:"AES-GCM", length:256}, true, ["decrypt"]
+    );
+  }
+  async function showUnlocked(key, current){
+    var plain = await crypto.subtle.decrypt(
+      {name:"AES-GCM", iv:fromB64(PAYLOAD.iv)}, key, fromB64(PAYLOAD.data)
+    );
+    if (current !== generation) return false;
+    main.innerHTML = new TextDecoder().decode(plain);
+    gate.style.display = "none";
+    content.classList.add("unlocked");
+    input.value = "";
+    err.textContent = "";
+    return true;
+  }
+  function showLocked(){
+    generation++;
+    main.innerHTML = "";
+    content.classList.remove("unlocked");
+    gate.style.display = "flex";
+    input.value = "";
+    err.textContent = "";
+    input.focus();
+  }
+
+  async function unlock(){
+    if (busy) return;
+    err.textContent = "";
+    var pin = input.value;
+    if (!/^[0-9]{4}$/.test(pin)) {
+      err.textContent = "Enter a 4-digit PIN.";
+      input.focus();
+      return;
+    }
+    busy = true;
+    var current = generation;
+    try {
+      var h = await sha256Hex(pin);
+      if (h === EXPECTED) {
+        var key = await deriveKey(pin);
+        if (await showUnlocked(key, current)) {
+          var raw = await crypto.subtle.exportKey("raw", key);
+          if (current === generation) {
+            try { sessionStorage.setItem(KEY, JSON.stringify({hash:h, key:toB64(raw)})); } catch (e) {}
+          }
+        }
+      } else {
+        err.textContent = "Incorrect PIN. Try again.";
+        input.value = "";
+        input.focus();
+      }
+    } catch (e) {
+      err.textContent = "Unable to unlock this page. Reload and try again.";
+    } finally {
+      busy = false;
+    }
+  }
+
+  (async function restore(){
+    var current = generation;
+    try {
+      var saved = JSON.parse(sessionStorage.getItem(KEY) || "null");
+      if (saved && saved.hash === EXPECTED && saved.key) {
+        var key = await crypto.subtle.importKey("raw", fromB64(saved.key), {name:"AES-GCM"}, true, ["decrypt"]);
+        await showUnlocked(key, current);
+      }
+    } catch (e) {
+      try { sessionStorage.removeItem(KEY); } catch (_) {}
+    }
+  })();
+
+  input.addEventListener("input", function(){
+    input.value = input.value.replace(/[^0-9]/g, "").slice(0,4);
+    err.textContent = "";
+    if (input.value.length === 4) unlock();
+  });
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    unlock();
+  });
+  lockBtn.addEventListener("click", function(){
+    try { sessionStorage.removeItem(KEY); } catch (e) {}
+    showLocked();
+  });
+})();
+</script>
+</body>
+</html>
