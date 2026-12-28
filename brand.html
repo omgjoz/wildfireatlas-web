@@ -355,8 +355,8 @@ footer a:hover{color:var(--fg)}
 
 <script>
 (function(){
-  var EXPECTED = "60596749923ff56525b0a7e4df87160eb24d2f5ccc2502479db032751e1179d1";
-  var KEY = "wa_brand_unlocked_v1";
+  var EXPECTED = "b56e59e3e3ea61711b844fd3410e00ee164ed39b78807a2ec6fc6ac136240940";
+  var KEY = "wa_brand_pin_v1";
   var gate = document.getElementById("gate");
   var content = document.getElementById("content");
   var form = document.getElementById("gate-form");
@@ -384,17 +384,34 @@ footer a:hover{color:var(--fg)}
     if (localStorage.getItem(KEY) === EXPECTED) showUnlocked();
   } catch (e) {}
 
-  form.addEventListener("submit", async function(ev){
-    ev.preventDefault();
+  async function tryUnlock(){
     err.textContent = "";
-    var h = await sha256Hex(input.value);
+    var pin = input.value.trim();
+    if (!/^[0-9]{4}$/.test(pin)) {
+      err.textContent = "Enter the 4-digit PIN.";
+      input.focus();
+      return;
+    }
+    var h = await sha256Hex(pin);
     if (h === EXPECTED) {
       try { localStorage.setItem(KEY, EXPECTED); } catch (e) {}
       showUnlocked();
     } else {
-      err.textContent = "Incorrect password.";
-      input.select();
+      err.textContent = "Incorrect PIN. Try again.";
+      input.value = "";
+      input.focus();
     }
+  }
+
+  input.addEventListener("input", function(){
+    input.value = input.value.replace(/[^0-9]/g, "").slice(0,4);
+    err.textContent = "";
+    if (input.value.length === 4) tryUnlock();
+  });
+
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    tryUnlock();
   });
 
   lockBtn.addEventListener("click", function(){
