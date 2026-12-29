@@ -41,6 +41,12 @@ footer a:hover{color:var(--fg)}
 .dl{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:16px}
 .dl a{color:var(--muted);text-decoration:none}
 .dl a:hover{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+.stores{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.store{position:relative;display:block;height:44px;border-radius:8px;-webkit-tap-highlight-color:transparent}
+.store img{display:block;height:44px;width:auto;transition:opacity .15s ease}
+.store .soon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--soft);border:1px solid var(--line);color:var(--fg);font-size:15px;font-weight:600;opacity:0;transition:opacity .15s ease;pointer-events:none}
+.store:hover .soon,.store:focus-visible .soon,.store.show .soon{opacity:1}
+.store:hover img,.store:focus-visible img,.store.show img{opacity:0}
 .apple-note{margin:18px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:72px;padding-top:28px;border-top:1px solid var(--line)}
 .features h2{margin:0 0 4px;font-size:16px;font-weight:600;letter-spacing:-0.01em}
@@ -75,7 +81,11 @@ main.wrap{padding:72px 24px 56px}
       <a href="https://github.com/omgjoz/nfpd-reports/releases/download/wildfire-atlas-2025/WildfireAtlas-1.3.0.apk">Android APK v1.3.0 (20)</a>
     </div>
   </div>
-  <p class="apple-note">iOS, iPad &amp; Mac &middot; App Store coming soon<br>Android &middot; Google Play coming soon</p>
+  <div class="stores">
+    <a class="store" href="#" aria-label="App Store, coming soon"><img src="img/badges/app-store.svg" alt="Download on the App Store" height="44"><span class="soon">Coming soon</span></a>
+    <a class="store" href="#" aria-label="Google Play, coming soon"><img src="img/badges/google-play.svg" alt="Get it on Google Play" height="44"><span class="soon">Coming soon</span></a>
+  </div>
+  <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.store');if(!a)return;e.preventDefault();a.classList.add('show');clearTimeout(a._t);a._t=setTimeout(function(){a.classList.remove('show')},1800)})</script>
 
   <div class="features">
     <div>
