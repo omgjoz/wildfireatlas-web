@@ -2397,6 +2397,23 @@ body.theme-light .ap-privacy-link:hover { color: #0F172A; }
 .wa-gpdf-go:hover{background:#1D4ED8}
 .wa-gpdf-go:disabled{opacity:.65;cursor:default}
 
+/* Map Style: offline download rows */
+.stylepanel .style-downloads{margin-top:14px;color:inherit}
+.stylepanel .dp-heading{padding:0 14px 6px;font-size:12px;line-height:16px;font-weight:700;color:inherit;opacity:.78}
+.stylepanel .dp-heading.dp-second{padding-top:14px}
+.stylepanel .dp-card{padding:0 16px;background:rgba(127,127,127,.12);border:1px solid rgba(127,127,127,.22);border-radius:14px;overflow:hidden}
+.stylepanel .dp-row{display:flex;align-items:center;gap:12px;padding:12px 0;min-height:64px;box-sizing:border-box}
+.stylepanel .dp-row + .dp-row{border-top:1px solid rgba(127,127,127,.22)}
+.stylepanel .dp-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.stylepanel .dp-title{font-size:17px;line-height:22px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stylepanel .dp-sub{font-size:12px;line-height:16px;opacity:.78;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.stylepanel .dp-sub.downloaded{color:#34C759;opacity:1}
+.stylepanel .dp-sub.error{color:#FF9F0A;opacity:1}
+.stylepanel .dp-download{flex:none;border:0;border-radius:999px;padding:7px 12px;background:#0A84FF;color:#fff;font:inherit;font-size:15px;line-height:20px;font-weight:600;white-space:nowrap;cursor:pointer}
+.stylepanel .dp-icon{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;background:transparent;color:inherit;cursor:pointer}
+.stylepanel .dp-download:disabled{opacity:.5;cursor:default}
+.stylepanel .dp-download:focus-visible,.stylepanel .dp-icon:focus-visible{outline:3px solid #D9A400;outline-offset:2px}
+
 </style>
 
 <meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#051633"><link rel="manifest" href="manifest.json">
@@ -4475,6 +4492,8 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     if (!STANDALONE) {
       window.addEventListener('offline', function () {
         if (activeBase === 'Clean Topo' || activeBase === 'Offline Vector Map') return;
+        if (typeof dpReady !== 'undefined' && dpReady && activeBase === 'Satellite Imagery' &&
+            (dpArchives['mutual_aid_imagery_z11_17.pmtiles'] || dpArchives['nfpd_imagery_z18_hd.pmtiles'])) return;
         if (!window.caches) { setBaseName('Clean Topo'); return; }
         caches.open(TILE_CACHE_NAME).then(function (c) { return c.keys(); }).then(function (ks) {
           if (!ks.length) setBaseName(CLEAN_TOPO ? 'Clean Topo' : 'Offline Vector Map');
@@ -5118,6 +5137,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     }
     map.setLayoutProperty('base-usgs-topo', 'visibility', activeBase === 'USGS Topo' ? 'visible' : 'none');
     map.setLayoutProperty('base-sat', 'visibility', activeBase === 'Satellite Imagery' ? 'visible' : 'none');
+    if (typeof dpReady !== 'undefined' && dpReady) dpSyncLayers();
     map.setLayoutProperty('overlay-hillshade', 'visibility', showHillshade ? 'visible' : 'none');
     if (map.getLayer('overlay-hillshade')) map.setPaintProperty('overlay-hillshade', 'raster-opacity', hillshadeOpacity());
     if (map.getLayer('overlay-hillshade-boost')) map.setLayoutProperty('overlay-hillshade-boost', 'visibility', (showHillshade && hillshadeBoost()) ? 'visible' : 'none');
@@ -5406,6 +5426,10 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
   function syncStylePanel() {
     var p = document.getElementById('stylepanel');
     if (!p) return;
+    if (typeof dpReady !== 'undefined' && dpReady) {
+      var dpHead = p.querySelector('#style-downloads .dp-heading');
+      if (dpHead && dpHead.textContent !== dpHeading()) dpHead.textContent = dpHeading();
+    }
     var card = activeCard();
     Array.prototype.forEach.call(p.querySelectorAll('[data-card]'), function (btn) {
       var on = btn.getAttribute('data-card') === card;
@@ -5443,7 +5467,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     h += '<label class="tglrow"><span>Terrain Hillshade</span><input type="checkbox" data-hillshade></label>';
     h += '<label class="tglrow"><span>40 ft Contours</span><input type="checkbox" data-contours></label>';
     h += '</div>';
-    h += '<button type="button" class="style-offline-row" id="style-offline"><span class="so-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></svg></span><span class="so-lbl">Offline Maps</span><span class="so-chev" aria-hidden="true">&#8250;</span></button>';
+    h += (typeof dpReady !== 'undefined' && dpReady) ? dpHtml() : '';
     h += '<div class="inputblock" id="inputblock">';
     h += '<div class="toggles inputsettings">';
     h += '<label class="tglrow"><span>Invert scroll-wheel zoom</span><input type="checkbox" data-invert-scroll' + (invertScrollZoom ? ' checked' : '') + '></label>';
@@ -5459,8 +5483,6 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     p.innerHTML = h;
     updateInputBlockVisibility();
     p.addEventListener('click', function (e) {
-      var so = e.target.closest && e.target.closest('#style-offline');
-      if (so) { toggleStylePanel(false); toggleOfflinePanel(true); return; }
       var th = e.target.closest && e.target.closest('[data-theme]');
       if (th) { setThemeMode(th.getAttribute('data-theme')); return; }
       var c = e.target.closest && e.target.closest('[data-card]');
@@ -5740,7 +5762,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     resetSheetTransform(p);
     p.hidden = !open;
     if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open) { closeOtherPanels('stylepanel'); if (mapbookMode) exitMapbook(); syncStylePanel(); }
+    if (open) { closeOtherPanels('stylepanel'); if (mapbookMode) exitMapbook(); syncStylePanel(); dpRefreshSizes(); }
   }
   function toggleSearchPanel(force) {
     var p = document.getElementById('searchpanel'), b = document.getElementById('btn-search');
@@ -6352,6 +6374,547 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
   }
   window.addEventListener('online', setStatusText);
   window.addEventListener('offline', setStatusText);
+
+  // ---------- Map Style offline downloads (same PMTiles packages as iOS) ----------
+  var DP_RELEASE = 'https://github.com/omgjoz/nfpd-reports/releases/download/wildfire-atlas-2025/';
+  var DP_MIRROR = 'https://wildfireatlas.app/map/offline-packages/';
+  var DP_CACHE = 'nfpd-atlas-download-packs-v1';
+  var dpFiles = {
+    'nfpd_imagery_z18_hd.pmtiles': { size: 321761157 },
+    'mutual_aid_imagery_z11_17.pmtiles': { size: 105190906 },
+    'mutual_aid_topo_day_z11_16.pmtiles': { size: 1241890 },
+    'mutual_aid_topo_night_z11_16.pmtiles': { size: 796976 },
+    'mutual_aid_hillshade_z11_15.pmtiles': { size: 4432624 },
+    'mutual_aid_imagery_z18_hd.pmtiles': { size: 137323995 }
+  };
+  var dpPacks = {
+    nfpdHD: { title: 'NFPD HD Satellite', row: 'HD Satellite', files: ['nfpd_imagery_z18_hd.pmtiles'] },
+    mutualAidMaps: { title: 'Mutual-Aid Maps', row: 'Maps', files: ['mutual_aid_imagery_z11_17.pmtiles', 'mutual_aid_topo_day_z11_16.pmtiles', 'mutual_aid_topo_night_z11_16.pmtiles', 'mutual_aid_hillshade_z11_15.pmtiles'] },
+    mutualAidHD: { title: 'Mutual-Aid HD Satellite', row: 'HD Satellite', files: ['mutual_aid_imagery_z18_hd.pmtiles'] }
+  };
+  Object.keys(dpPacks).forEach(function (k) { dpPacks[k].state = 'none'; dpPacks[k].progress = 0; });
+  var dpArchives = {};
+  var dpReady = true;
+  var dpDbPromise = null;
+  var dpEmpty = null;
+
+  function dpKey(s) { return 'https://wildfireatlas.app/map/__saved-downloads__/' + s; }
+  function dpUseCache() { return !!window.caches && location.protocol !== 'file:' && window.isSecureContext !== false; }
+  function dpDb(mode, fn) {
+    if (!dpDbPromise) {
+      dpDbPromise = new Promise(function (resolve, reject) {
+        if (!window.indexedDB) { reject(new Error('Offline storage is unavailable in this browser.')); return; }
+        var req = indexedDB.open(DP_CACHE, 1);
+        req.onupgradeneeded = function () { req.result.createObjectStore('files'); };
+        req.onsuccess = function () { resolve(req.result); };
+        req.onerror = function () { reject(req.error); };
+      });
+      dpDbPromise.catch(function () { dpDbPromise = null; });
+    }
+    return dpDbPromise.then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var tx = db.transaction('files', mode);
+        var req = fn(tx.objectStore('files'));
+        tx.oncomplete = function () { resolve(req ? req.result : undefined); };
+        tx.onerror = function () { reject(tx.error || (req && req.error)); };
+        tx.onabort = function () { reject(tx.error || new Error('Could not save offline maps.')); };
+      });
+    });
+  }
+  async function dpPut(key, blob) {
+    if (dpUseCache()) {
+      var c = await caches.open(DP_CACHE);
+      await c.put(dpKey(key), new Response(blob, { headers: { 'Content-Type': 'application/octet-stream' } }));
+    } else await dpDb('readwrite', function (s) { return s.put(blob, key); });
+  }
+  async function dpGet(key) {
+    if (dpUseCache()) {
+      var c = await caches.open(DP_CACHE);
+      var r = await c.match(dpKey(key));
+      return r ? await r.blob() : null;
+    }
+    return (await dpDb('readonly', function (s) { return s.get(key); })) || null;
+  }
+  async function dpDelete(key) {
+    if (dpUseCache()) {
+      var c = await caches.open(DP_CACHE);
+      await c.delete(dpKey(key));
+    } else await dpDb('readwrite', function (s) { return s.delete(key); });
+  }
+  async function dpKeys() {
+    if (dpUseCache()) {
+      var c = await caches.open(DP_CACHE);
+      var reqs = await c.keys();
+      var prefix = dpKey('');
+      return reqs.map(function (r) { return r.url.slice(prefix.length); });
+    }
+    return await dpDb('readonly', function (s) { return s.getAllKeys(); });
+  }
+
+  async function dpOpenArchive(blob) {
+    async function bytes(off, len) {
+      if (off < 0 || len < 0 || off + len > blob.size) throw new Error('The downloaded map file is incomplete.');
+      return new Uint8Array(await blob.slice(off, off + len).arrayBuffer());
+    }
+    var h = await bytes(0, 127);
+    if (String.fromCharCode.apply(null, Array.from(h.slice(0, 7))) !== 'PMTiles' || h[7] !== 3) throw new Error('The downloaded map file is not valid.');
+    var dv = new DataView(h.buffer, h.byteOffset, h.byteLength);
+    function u64(o) { return dv.getUint32(o, true) + dv.getUint32(o + 4, true) * 4294967296; }
+    var rootOff = u64(8), rootLen = u64(16), leafOff = u64(40), tileOff = u64(56);
+    var internal = h[97], compression = h[98];
+    var leafCache = new Map();
+    async function decompress(data, kind) {
+      if (kind === 1 || kind === 0) return data;
+      if (kind !== 2) throw new Error('Unsupported map compression.');
+      var stream = new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'));
+      return new Uint8Array(await new Response(stream).arrayBuffer());
+    }
+    async function directory(off, len) {
+      var d = await decompress(await bytes(off, len), internal);
+      var pos = 0;
+      function vr() {
+        var v = 0, m = 1, b;
+        do {
+          if (pos >= d.length) throw new Error('Invalid map directory.');
+          b = d[pos++];
+          v += (b & 127) * m;
+          m *= 128;
+        } while (b >= 128);
+        return v;
+      }
+      var n = vr(), entries = [], i;
+      for (i = 0; i < n; i++) entries.push({ id: 0, run: 0, len: 0, off: 0 });
+      var last = 0;
+      for (i = 0; i < n; i++) { last += vr(); entries[i].id = last; }
+      for (i = 0; i < n; i++) entries[i].run = vr();
+      for (i = 0; i < n; i++) entries[i].len = vr();
+      for (i = 0; i < n; i++) {
+        var v = vr();
+        entries[i].off = (v === 0 && i > 0) ? entries[i - 1].off + entries[i - 1].len : v - 1;
+      }
+      return entries;
+    }
+    var root = await directory(rootOff, rootLen);
+    function tileId(z, x, y) {
+      var acc = 0;
+      for (var t = 0; t < z; t++) acc += Math.pow(4, t);
+      var tx = x, ty = y, d = 0;
+      for (var s = Math.floor(Math.pow(2, z) / 2); s >= 1; s = Math.floor(s / 2)) {
+        var rx = (tx & s) ? 1 : 0, ry = (ty & s) ? 1 : 0;
+        d += s * s * ((3 * rx) ^ ry);
+        if (!ry) {
+          if (rx) { tx = s - 1 - tx; ty = s - 1 - ty; }
+          var tmp = tx; tx = ty; ty = tmp;
+        }
+      }
+      return acc + d;
+    }
+    return {
+      minzoom: h[100],
+      maxzoom: h[101],
+      bounds: [dv.getInt32(102, true) / 1e7, dv.getInt32(106, true) / 1e7, dv.getInt32(110, true) / 1e7, dv.getInt32(114, true) / 1e7],
+      tileId: tileId,
+      get: async function (z, x, y) {
+        var id = tileId(z, x, y), entries = root;
+        for (var depth = 0; depth < 4; depth++) {
+          var lo = 0, hi = entries.length - 1, found = -1;
+          while (lo <= hi) {
+            var mid = (lo + hi) >> 1;
+            if (entries[mid].id <= id) { found = mid; lo = mid + 1; }
+            else hi = mid - 1;
+          }
+          if (found < 0) return null;
+          var e = entries[found];
+          if (e.run > 0) {
+            if (id - e.id < e.run) return await decompress(await bytes(tileOff + e.off, e.len), compression);
+            return null;
+          }
+          var lp = leafCache.get(e.off);
+          if (!lp) {
+            lp = directory(leafOff + e.off, e.len);
+            leafCache.set(e.off, lp);
+            lp.catch(function () { leafCache.delete(e.off); });
+          }
+          entries = await lp;
+        }
+        return null;
+      }
+    };
+  }
+
+  async function dpLoadManifest(id) {
+    var b = await dpGet(id + '/manifest');
+    return b ? JSON.parse(await b.text()) : null;
+  }
+  async function dpLoadArchives(id, manifest) {
+    var out = {};
+    for (var i = 0; i < dpPacks[id].files.length; i++) {
+      var name = dpPacks[id].files[i];
+      var f = manifest.files[name];
+      if (!f) throw new Error('Saved map is incomplete.');
+      var chunks = [];
+      for (var j = 0; j < f.chunks.length; j++) {
+        var c = await dpGet(f.chunks[j]);
+        if (!c) throw new Error('Saved map is incomplete.');
+        chunks.push(c);
+      }
+      var blob = new Blob(chunks);
+      if (blob.size !== f.size) throw new Error('Saved map is incomplete.');
+      out[name] = await dpOpenArchive(blob);
+    }
+    return out;
+  }
+  var dpRestore = (async function () {
+    for (var id of Object.keys(dpPacks)) {
+      try {
+        var manifest = await dpLoadManifest(id);
+        if (manifest) {
+          if (id === 'mutualAidHD' && dpPacks.mutualAidMaps.state !== 'downloaded') continue;
+          var archives = await dpLoadArchives(id, manifest);
+          Object.assign(dpArchives, archives);
+          dpPacks[id].state = 'downloaded';
+        }
+      } catch (e) {
+        console.warn('Could not restore offline maps:', e && e.message ? e.message : e);
+      }
+    }
+    dpSyncLayers();
+    dpRender();
+  })();
+
+  if (window.maplibregl && maplibregl.addProtocol) {
+    maplibregl.addProtocol('nfpd-download', async function (params) {
+      var m = params.url.match(/^nfpd-download:\/\/([^/]+)\/(\d+)\/(\d+)\/(\d+)/);
+      var a = m && dpArchives[m[1]];
+      var data = a ? await a.get(+m[2], +m[3], +m[4]) : null;
+      if (data) return { data: data.buffer.byteLength === data.byteLength ? data.buffer : data.slice().buffer };
+      if (!dpEmpty) {
+        dpEmpty = (async function () {
+          var cv = document.createElement('canvas');
+          cv.width = cv.height = 256;
+          var blob = await new Promise(function (resolve) { cv.toBlob(resolve, 'image/png'); });
+          return await blob.arrayBuffer();
+        })();
+      }
+      return { data: (await dpEmpty).slice(0) };
+    });
+  }
+
+  function dpSyncLayers() {
+    if (!dpReady || !map || !mapReady) return;
+    var sat = activeBase === 'Satellite Imagery';
+    var topo = activeBase === 'Clean Topo' || activeBase === 'Offline Topo (Built-in)' || activeBase === 'USGS Topo';
+    var satPaint = nightMode ? { 'raster-brightness-max': 0.68, 'raster-contrast': 0.10, 'raster-saturation': -0.15 } : { 'raster-brightness-max': 1, 'raster-contrast': 0, 'raster-saturation': 0 };
+    var specs = [
+      { id: 'basemap-ma-topo-day', file: 'mutual_aid_topo_day_z11_16.pmtiles', show: topo && !nightMode, after: ['basemap-ma-topo-night', 'base-clean-topo', 'base-offline-topo', 'base-usgs-topo'] },
+      { id: 'basemap-ma-topo-night', file: 'mutual_aid_topo_night_z11_16.pmtiles', show: topo && nightMode, after: ['base-clean-topo', 'base-offline-topo', 'base-usgs-topo'] },
+      { id: 'basemap-ma-imagery', file: 'mutual_aid_imagery_z11_17.pmtiles', show: sat, paint: satPaint, after: ['basemap-ma-imagery-hd', 'basemap-imagery-hd', 'basemap-ma-hillshade', 'overlay-hillshade'] },
+      { id: 'basemap-ma-imagery-hd', file: 'mutual_aid_imagery_z18_hd.pmtiles', show: sat, paint: satPaint, minzoom: 11, after: ['basemap-imagery-hd', 'basemap-ma-hillshade', 'overlay-hillshade'] },
+      { id: 'basemap-imagery-hd', file: 'nfpd_imagery_z18_hd.pmtiles', show: sat, paint: satPaint, minzoom: 17.5, after: ['basemap-ma-hillshade', 'overlay-hillshade'] },
+      { id: 'basemap-ma-hillshade', file: 'mutual_aid_hillshade_z11_15.pmtiles', show: !!showHillshade, paint: { 'raster-opacity': hillshadeOpacity() }, after: ['overlay-hillshade'] }
+    ];
+    specs.forEach(function (sp) {
+      var a = dpArchives[sp.file];
+      if (!a) {
+        if (map.getLayer(sp.id)) map.removeLayer(sp.id);
+        if (map.getSource(sp.id)) map.removeSource(sp.id);
+        return;
+      }
+      if (!map.getSource(sp.id)) {
+        map.addSource(sp.id, {
+          type: 'raster',
+          tiles: ['nfpd-download://' + sp.file + '/{z}/{x}/{y}'],
+          tileSize: 256,
+          minzoom: a.minzoom,
+          maxzoom: a.maxzoom,
+          bounds: a.bounds
+        });
+      }
+      if (!map.getLayer(sp.id)) {
+        var layer = { id: sp.id, type: 'raster', source: sp.id, layout: { visibility: sp.show ? 'visible' : 'none' } };
+        if (sp.minzoom != null) layer.minzoom = sp.minzoom;
+        if (sp.paint) layer.paint = Object.assign({}, sp.paint);
+        var before = sp.after.find(function (id) { return !!map.getLayer(id); });
+        map.addLayer(layer, before);
+      } else {
+        map.setLayoutProperty(sp.id, 'visibility', sp.show ? 'visible' : 'none');
+        if (sp.paint) Object.keys(sp.paint).forEach(function (k) { map.setPaintProperty(sp.id, k, sp.paint[k]); });
+      }
+    });
+  }
+
+  function dpHeading() {
+    var shortName = '';
+    try {
+      var sync = window.AtlasSync;
+      if (sync && sync.isSignedIn()) {
+        var agency = sync.getActiveMembership();
+        if (agency) shortName = String(agency.agencySlug || agency.agencyName || '').trim();
+      }
+      if (!shortName && !STANDALONE && localStorage.getItem('wa_agency_unlocked') === 'nfpd:v1') shortName = 'nfpd';
+      if (!shortName && STANDALONE && !(window.AtlasSync && window.AtlasSync.isSignedIn())) shortName = 'nfpd';
+    } catch (e) {}
+    return shortName ? shortName.toUpperCase() + ' AREA' : 'YOUR AREA';
+  }
+  function dpSize(id) {
+    var total = 0;
+    dpPacks[id].files.forEach(function (f) { total += dpFiles[f].size || 0; });
+    return total > 0 && dpPacks[id].files.every(function (f) { return dpFiles[f].size > 0; }) ? Math.round(total / 1000000) : null;
+  }
+  var dpRefreshPromise = null;
+  function dpFetchManifest() {
+    return fetch(DP_MIRROR + 'manifest.json', { mode: 'cors', credentials: 'omit', cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('Could not load download information.');
+      return r.json();
+    }).then(function (manifest) {
+      Object.keys(dpFiles).forEach(function (f) {
+        var item = manifest.files && manifest.files[f];
+        if (item && item.size > 0 && Array.isArray(item.parts)) {
+          dpFiles[f].size = item.size;
+          dpFiles[f].parts = item.parts;
+        }
+      });
+      return manifest;
+    });
+  }
+  function dpRefreshSizes() {
+    if (dpRefreshPromise || navigator.onLine === false) return;
+    dpRefreshPromise = dpFetchManifest().then(function () {
+      // Avoid rebuilding the rows while a download is updating them.
+      Object.keys(dpPacks).forEach(function (id) {
+        var p = dpPacks[id];
+        var el = document.querySelector('#style-downloads [data-dp-sub="' + id + '"]');
+        if (el && p.state === 'none') el.textContent = dpSubtitle(id);
+      });
+    }).catch(function () {}).then(function () { dpRefreshPromise = null; });
+  }
+  function dpSubtitle(id) {
+    var p = dpPacks[id];
+    if (p.state === 'downloading') return 'Downloading… ' + Math.round(p.progress * 100) + '%';
+    if (p.state === 'downloaded') return 'Downloaded';
+    if (p.state === 'removing') return 'Removing…';
+    if (p.state === 'error') return p.error || 'Download failed. Try again.';
+    var size = dpSize(id);
+    return size ? size + ' MB' : 'Size unavailable';
+  }
+  function dpRow(id) {
+    var p = dpPacks[id], control;
+    if (p.state === 'downloading') {
+      var pct = Math.max(0.05, p.progress);
+      control = '<button type="button" class="dp-icon dp-cancel" data-dp-cancel="' + id + '" aria-label="Cancel ' + esc(p.title) + ' download"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="3"/><circle class="dp-ring" cx="14" cy="14" r="12" fill="none" stroke="#0A84FF" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="' + (pct * 100) + ' 100" transform="rotate(-90 14 14)"/><rect x="10" y="10" width="8" height="8" rx="2" fill="#0A84FF"/></svg></button>';
+    } else if (p.state === 'downloaded') {
+      control = '<button type="button" class="dp-icon" data-dp-remove="' + id + '" aria-label="Remove ' + esc(p.title) + '"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#2F9A17"/><path d="M7 12.5l3.2 3.2L17.5 8.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+    } else {
+      control = '<button type="button" class="dp-download" data-dp-download="' + id + '"' + (p.state === 'removing' ? ' disabled' : '') + '>' + (p.state === 'error' ? 'Retry' : 'Download') + '</button>';
+    }
+    return '<div class="dp-row" data-dp-row="' + id + '"><div class="dp-text"><div class="dp-title">' + esc(p.row) + '</div><div class="dp-sub ' + p.state + '" data-dp-sub="' + id + '">' + esc(dpSubtitle(id)) + '</div></div>' + control + '</div>';
+  }
+  function dpHtml() {
+    return '<div class="style-downloads" id="style-downloads">' +
+      '<div class="dp-heading" role="heading" aria-level="3">' + esc(dpHeading()) + '</div><div class="dp-card">' + dpRow('nfpdHD') + '</div>' +
+      '<div class="dp-heading dp-second" role="heading" aria-level="3">MUTUAL-AID AREA</div><div class="dp-card">' + dpRow('mutualAidMaps') +
+      (dpPacks.mutualAidMaps.state === 'downloaded' ? dpRow('mutualAidHD') : '') + '</div></div>';
+  }
+  function dpRender() {
+    if (!dpReady) return;
+    var el = document.getElementById('style-downloads');
+    if (el) el.outerHTML = dpHtml();
+  }
+  function dpProgress(id, value) {
+    var p = dpPacks[id];
+    var old = Math.round(p.progress * 100);
+    p.progress = value;
+    if (old === Math.round(value * 100)) return;
+    var row = document.querySelector('#style-downloads [data-dp-row="' + id + '"]');
+    if (!row) return;
+    var sub = row.querySelector('.dp-sub'), ring = row.querySelector('.dp-ring');
+    if (sub) sub.textContent = dpSubtitle(id);
+    if (ring) ring.setAttribute('stroke-dasharray', (Math.max(.05, value) * 100) + ' 100');
+  }
+
+  async function dpDownload(id) {
+    var p = dpPacks[id];
+    await dpRestore;
+    if (p.state === 'downloading' || p.state === 'downloaded' || p.state === 'removing') return;
+    if (id === 'mutualAidHD' && dpPacks.mutualAidMaps.state !== 'downloaded') return;
+    var ctrl = new AbortController();
+    p.ctrl = ctrl;
+    p.state = 'downloading';
+    p.progress = 0;
+    p.error = '';
+    var generation = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    var written = [];
+    dpRender();
+    function check() {
+      if (ctrl.signal.aborted) { var err = new Error('Cancelled'); err.name = 'AbortError'; throw err; }
+    }
+    try {
+      var hosted = await dpFetchManifest();
+      check();
+      var total = p.files.reduce(function (sum, f) {
+        var item = hosted.files && hosted.files[f];
+        if (!item) throw new Error('This map download is unavailable.');
+        return sum + item.size;
+      }, 0);
+      var received = 0;
+      var manifest = { files: {} };
+      for (var i = 0; i < p.files.length; i++) {
+        var name = p.files[i], item = hosted.files[name];
+        var record = { source: item.source || DP_RELEASE + name, size: item.size, chunks: [] };
+        var fileBytes = 0;
+        for (var j = 0; j < item.parts.length; j++) {
+          var part = item.parts[j];
+          var res = await fetch(DP_MIRROR + part.name, { mode: 'cors', credentials: 'omit', signal: ctrl.signal });
+          if (!res.ok) throw new Error('Download failed (' + res.status + '). Try again.');
+          var blob;
+          if (res.body && res.body.getReader) {
+            var reader = res.body.getReader(), pieces = [], pending = 0, partBytes = 0;
+            try {
+              while (true) {
+                var chunk = await reader.read();
+                check();
+                if (chunk.done) break;
+                pieces.push(chunk.value);
+                pending += chunk.value.byteLength;
+                partBytes += chunk.value.byteLength;
+                fileBytes += chunk.value.byteLength;
+                received += chunk.value.byteLength;
+                dpProgress(id, total ? Math.min(.99, received / total) : 0);
+                if (pending >= 8 * 1024 * 1024) {
+                  var key = id + '/' + generation + '/' + written.length;
+                  written.push(key);
+                  await dpPut(key, new Blob(pieces));
+                  record.chunks.push(key);
+                  pieces = [];
+                  pending = 0;
+                }
+              }
+            } catch (e) {
+              try { await reader.cancel(); } catch (_) {}
+              throw e;
+            }
+            check();
+            if (partBytes !== part.size) throw new Error('The download was interrupted. Try again.');
+            if (pending) {
+              var lastKey = id + '/' + generation + '/' + written.length;
+              written.push(lastKey);
+              await dpPut(lastKey, new Blob(pieces));
+              record.chunks.push(lastKey);
+            }
+          } else {
+            blob = await res.blob();
+            check();
+            if (blob.size !== part.size) throw new Error('The download was interrupted. Try again.');
+            var fallbackKey = id + '/' + generation + '/' + written.length;
+            written.push(fallbackKey);
+            await dpPut(fallbackKey, blob);
+            record.chunks.push(fallbackKey);
+            fileBytes += blob.size;
+            received += blob.size;
+          }
+        }
+        if (fileBytes !== item.size) throw new Error('The download was interrupted. Try again.');
+        manifest.files[name] = record;
+      }
+      check();
+      var archives = await dpLoadArchives(id, manifest);
+      check();
+      // Clean up leftovers from an interrupted download of this package.
+      var allKeys = await dpKeys();
+      for (var k = 0; k < allKeys.length; k++) {
+        var oldKey = String(allKeys[k]);
+        if (oldKey.indexOf(id + '/') === 0 && written.indexOf(oldKey) < 0) await dpDelete(oldKey);
+      }
+      check();
+      await dpPut(id + '/manifest', new Blob([JSON.stringify(manifest)]));
+      if (ctrl.signal.aborted) {
+        await dpDelete(id + '/manifest');
+        check();
+      }
+      Object.assign(dpArchives, archives);
+      p.state = 'downloaded';
+      p.progress = 1;
+      p.ctrl = null;
+      dpSyncLayers();
+      dpRender();
+    } catch (e) {
+      for (var w = 0; w < written.length; w++) {
+        try { await dpDelete(written[w]); } catch (_) {}
+      }
+      p.ctrl = null;
+      if (ctrl.signal.aborted || (e && e.name === 'AbortError')) {
+        p.state = 'none';
+      } else {
+        p.state = 'error';
+        p.error = e && e.name === 'QuotaExceededError' ? 'Not enough browser storage for this download.' : (e && e.message && e.message !== 'Failed to fetch' ? e.message : 'Download failed. Check your connection and try again.');
+      }
+      p.progress = 0;
+      dpRender();
+    }
+  }
+
+  async function dpRemove(id) {
+    var p = dpPacks[id];
+    if (p.state !== 'downloaded') return;
+    p.state = 'removing';
+    if (id === 'mutualAidMaps') {
+      var hd = dpPacks.mutualAidHD;
+      if (hd.ctrl) {
+        hd.ctrl.abort();
+        if (hd.promise) await hd.promise;
+      }
+      if (hd.state === 'downloaded') await dpRemove('mutualAidHD');
+      hd.state = 'none';
+      hd.error = '';
+    }
+    p.files.forEach(function (f) { delete dpArchives[f]; });
+    dpSyncLayers();
+    dpRender();
+    try {
+      await dpDelete(id + '/manifest');
+      var keys = await dpKeys();
+      for (var i = 0; i < keys.length; i++) {
+        if (String(keys[i]).indexOf(id + '/') === 0) await dpDelete(String(keys[i]));
+      }
+      p.state = 'none';
+    } catch (e) {
+      p.state = 'error';
+      p.error = 'Could not remove all saved map data.';
+    }
+    dpRender();
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('#style-downloads [data-dp-download], #style-downloads [data-dp-cancel], #style-downloads [data-dp-remove]') : null;
+    if (!b) return;
+    var id = b.getAttribute('data-dp-download') || b.getAttribute('data-dp-cancel') || b.getAttribute('data-dp-remove');
+    var p = dpPacks[id];
+    if (!p) return;
+    if (b.hasAttribute('data-dp-cancel')) {
+      if (p.ctrl) p.ctrl.abort();
+      return;
+    }
+    if (b.hasAttribute('data-dp-download')) {
+      var size = dpSize(id);
+      var ask = atlasConfirm({
+        title: 'Download ' + p.title + '?',
+        message: size ? 'This will download about ' + size + ' MB of offline map tiles to your device.' : 'The download size is currently unavailable.',
+        confirmLabel: size ? 'Download (' + size + ' MB)' : 'Download'
+      });
+      var ok = document.querySelector('#atlas-confirm [data-ac="ok"]');
+      if (ok) ok.classList.remove('danger');
+      ask.then(function (yes) {
+        if (yes) p.promise = dpDownload(id);
+      });
+    } else {
+      atlasConfirm({
+        title: 'Remove ' + p.title + '?',
+        message: id === 'mutualAidMaps' && dpPacks.mutualAidHD.state === 'downloaded' ? 'Removing Mutual-Aid Maps will also remove Mutual-Aid HD Satellite.' : 'Offline tiles for ' + p.title + ' will be removed from this device.',
+        confirmLabel: 'Remove'
+      }).then(function (yes) { if (yes) dpRemove(id); });
+    }
+  });
+
   var btnOffline = document.getElementById('btn-offline');
   if (btnOffline) btnOffline.addEventListener('click', function () { toggleOfflinePanel(); });
   if (!STANDALONE_FILE && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol) && location.protocol !== 'file:') {
