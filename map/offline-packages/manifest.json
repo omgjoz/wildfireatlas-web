@@ -56,34 +56,34 @@
     },
     "mutual_aid_topo_day_z11_16.pmtiles": {
       "source": "https://github.com/omgjoz/nfpd-reports/releases/download/wildfire-atlas-2025/mutual_aid_topo_day_z11_16.pmtiles",
-      "size": 1241890,
-      "sha256": "08e3933039e72d9ad0f0496ec2b6e40e2b295f1bc1bd20cf415d55509638fa4f",
+      "size": 1046708,
+      "sha256": "d174a1cf898ea64f1bdd8b6fc50526ea4456f0c461fd2a087594c16901a83ed2",
       "parts": [
         {
-          "name": "mutual_aid_topo_day_z11_16.pmtiles.08e3933039e7.part00",
-          "size": 1241890
+          "name": "mutual_aid_topo_day_z11_16.pmtiles.d174a1cf898e.part00",
+          "size": 1046708
         }
       ]
     },
     "mutual_aid_topo_night_z11_16.pmtiles": {
       "source": "https://github.com/omgjoz/nfpd-reports/releases/download/wildfire-atlas-2025/mutual_aid_topo_night_z11_16.pmtiles",
-      "size": 796976,
-      "sha256": "6be3c84a011682513466bdf0ab3137d2911f7586802bfb30f5bad4b950a0beb9",
+      "size": 718906,
+      "sha256": "78131414866590be7cc560752a8cb25a05b994cdf7b6e3824249d596f9079403",
       "parts": [
         {
-          "name": "mutual_aid_topo_night_z11_16.pmtiles.6be3c84a0116.part00",
-          "size": 796976
+          "name": "mutual_aid_topo_night_z11_16.pmtiles.781314148665.part00",
+          "size": 718906
         }
       ]
     },
     "mutual_aid_hillshade_z11_15.pmtiles": {
       "source": "https://github.com/omgjoz/nfpd-reports/releases/download/wildfire-atlas-2025/mutual_aid_hillshade_z11_15.pmtiles",
-      "size": 4432624,
-      "sha256": "c5afa1be93e547f1e44a029a8bfb2cddc15b81b394c759c0ac2db4285cbd67e8",
+      "size": 4028842,
+      "sha256": "2f7262010d91d56ce5b7c4323055fc75d0965eca9205d161bd9dedb3877f8ad3",
       "parts": [
         {
-          "name": "mutual_aid_hillshade_z11_15.pmtiles.c5afa1be93e5.part00",
-          "size": 4432624
+          "name": "mutual_aid_hillshade_z11_15.pmtiles.2f7262010d91.part00",
+          "size": 4028842
         }
       ]
     },
