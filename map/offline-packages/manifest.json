@@ -37,20 +37,16 @@
     },
     "mutual_aid_imagery_z11_17.pmtiles": {
       "source": "https://github.com/omgjoz/nfpd-reports/releases/download/wildfire-atlas-2025/mutual_aid_imagery_z11_17.pmtiles",
-      "size": 105190906,
-      "sha256": "f28060053aea266cdc0aad4956a5b1a41d07f3fea1652793f67044fc58328627",
+      "size": 94856836,
+      "sha256": "8661bbcea32fe1d6263c22d1dd03324a7af76555ef61b2375ca5b42b745570a2",
       "parts": [
         {
-          "name": "mutual_aid_imagery_z11_17.pmtiles.f28060053aea.part00",
+          "name": "mutual_aid_imagery_z11_17.pmtiles.8661bbcea32f.part00",
           "size": 50331648
         },
         {
-          "name": "mutual_aid_imagery_z11_17.pmtiles.f28060053aea.part01",
-          "size": 50331648
-        },
-        {
-          "name": "mutual_aid_imagery_z11_17.pmtiles.f28060053aea.part02",
-          "size": 4527610
+          "name": "mutual_aid_imagery_z11_17.pmtiles.8661bbcea32f.part01",
+          "size": 44525188
         }
       ]
     },
@@ -89,20 +85,20 @@
     },
     "mutual_aid_imagery_z18_hd.pmtiles": {
       "source": "https://github.com/omgjoz/nfpd-reports/releases/download/wildfire-atlas-2025/mutual_aid_imagery_z18_hd.pmtiles",
-      "size": 137323995,
-      "sha256": "0d78533d4b8965343a8774fe552e0711a4aa9d0e009eb6f0362f843e93500367",
+      "size": 123987205,
+      "sha256": "d29912deeadfb583e57a58430ec53b275028525c882a9db4a1c97a2eb950329d",
       "parts": [
         {
-          "name": "mutual_aid_imagery_z18_hd.pmtiles.0d78533d4b89.part00",
+          "name": "mutual_aid_imagery_z18_hd.pmtiles.d29912deeadf.part00",
           "size": 50331648
         },
         {
-          "name": "mutual_aid_imagery_z18_hd.pmtiles.0d78533d4b89.part01",
+          "name": "mutual_aid_imagery_z18_hd.pmtiles.d29912deeadf.part01",
           "size": 50331648
         },
         {
-          "name": "mutual_aid_imagery_z18_hd.pmtiles.0d78533d4b89.part02",
-          "size": 36660699
+          "name": "mutual_aid_imagery_z18_hd.pmtiles.d29912deeadf.part02",
+          "size": 23323909
         }
       ]
     }
