@@ -1718,6 +1718,16 @@ body.geom-editing #measure-card,body.geom-editing #pin-card{visibility:hidden}
 .cl-editor .cl-ed-head .pc-x{grid-column:3;grid-row:1;justify-self:end}
 .cl-editor .cl-shapes .cl-shp{display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:0;margin:0;line-height:0}
 .cl-editor .cl-shapes .cl-shp svg{display:block;flex:0 0 auto;width:24px;height:24px;max-width:100%;margin:0;padding:0;vertical-align:middle;overflow:hidden}
+.cl-ed-loc{margin-top:8px;padding:9px 10px;border-radius:11px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14)}
+.cl-ed-loc-lbl{font-size:11px;font-weight:700;color:#CBD5E1;margin-bottom:5px;letter-spacing:.02em}
+.cl-ed-loc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cl-ed-coord{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;letter-spacing:-0.02em;font-weight:600;color:#F8FAFC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto}
+.cl-ed-copy{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;border:0;border-radius:999px;padding:5px 10px;background:rgba(255,255,255,0.14);color:#F8FAFC;font:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.cl-ed-copy:active{opacity:.75}
+.cl-ed-fmt-row{display:flex;align-items:center;gap:6px;margin-top:7px}
+.cl-ed-fmt{border:0;border-radius:999px;padding:4px 10px;background:rgba(255,255,255,0.12);color:#CBD5E1;font:inherit;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+.cl-ed-fmt.sel{background:rgba(77,166,255,0.22);color:#60A5FA}
+.cl-ed-elev{margin-top:6px;font-size:12px;font-weight:500;color:#CBD5E1}
 
 /* Near-opaque tinted Apple Maps-style action capsules */
 .cl-editor .cl-geom-btn{
@@ -2464,8 +2474,8 @@ body.atlas-standalone #btn-fs{display:none!important}
 <button type="button" id="compass-rose" class="compass-rose" hidden aria-label="Reset map to north" title="Reset to north"><svg class="needle" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><polygon points="13,1 17,13 13,11 9,13" fill="#AB1515"/><polygon points="13,25 17,13 13,15 9,13" fill="#E2E8F0"/></svg><span class="deg">0°</span></button>
 <button type="button" id="btn-fs" title="Fullscreen" aria-label="Fullscreen" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button>
 </div>
-<div class="topbtns"><button type="button" class="layers-btn search-btn" id="btn-search" aria-expanded="false" aria-controls="searchpanel" aria-label="Search" title="Search"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.8 13.8L18 18"/></svg></button><button type="button" class="layers-btn offline-btn" id="btn-offline" aria-expanded="false" aria-controls="offpanel" title="Offline mode">Offline</button><button type="button" class="layers-btn style-btn" id="btn-style" aria-expanded="false" aria-controls="stylepanel" aria-label="Styles" title="Styles"><svg class="ms-ico" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 5l5-2 6 2 5-2v12l-5 2-6-2-5 2z"/><path d="M7 3v12M13 5v12"/></svg><span>Styles</span></button><button type="button" class="layers-btn mapbook-btn" id="btn-mapbook" hidden style="display:none" aria-pressed="false" aria-label="Mapbook" title="Mapbook"><svg class="mb-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7.5 4.5 4 4.5v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-14c-3.5 0-6 .5-8 2z"/><path d="M12 6.5v14"/></svg><span>Mapbook</span></button><button type="button" class="layers-btn style-btn" id="btn-layers" aria-expanded="false" aria-controls="drawer" aria-label="Layers" title="Layers"><svg class="ms-ico" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 2.5L2.5 6.5L10 10.5L17.5 6.5L10 2.5Z"/><path d="M2.5 10.5L10 14.5L17.5 10.5"/><path d="M2.5 14.5L10 18.5L17.5 14.5"/></svg><span>Layers</span></button><button type="button" class="layers-btn tools-btn" id="btn-tools" aria-expanded="false" aria-controls="tools-dropdown" aria-label="Tools and Account" title="Tools & Account"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Tools</span><span class="tools-dot" id="tools-status-dot" hidden></span></button></div>
-<div class="tools-dropdown" id="tools-dropdown" role="menu" aria-label="Tools and Account" hidden></div>
+<div class="topbtns"><button type="button" class="layers-btn search-btn" id="btn-search" aria-expanded="false" aria-controls="searchpanel" aria-label="Search" title="Search"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.8 13.8L18 18"/></svg></button><button type="button" class="layers-btn offline-btn" id="btn-offline" aria-expanded="false" aria-controls="offpanel" title="Offline mode">Offline</button><button type="button" class="layers-btn style-btn" id="btn-style" aria-expanded="false" aria-controls="stylepanel" aria-label="Basemap" title="Basemap"><svg class="ms-ico" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 5l5-2 6 2 5-2v12l-5 2-6-2-5 2z"/><path d="M7 3v12M13 5v12"/></svg><span>Basemap</span></button><button type="button" class="layers-btn mapbook-btn" id="btn-mapbook" hidden style="display:none" aria-pressed="false" aria-label="Mapbook" title="Mapbook"><svg class="mb-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7.5 4.5 4 4.5v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-14c-3.5 0-6 .5-8 2z"/><path d="M12 6.5v14"/></svg><span>Mapbook</span></button><button type="button" class="layers-btn style-btn" id="btn-layers" aria-expanded="false" aria-controls="drawer" aria-label="Layers" title="Layers"><svg class="ms-ico" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 2.5L2.5 6.5L10 10.5L17.5 6.5L10 2.5Z"/><path d="M2.5 10.5L10 14.5L17.5 10.5"/><path d="M2.5 14.5L10 18.5L17.5 14.5"/></svg><span>Layers</span></button><button type="button" class="layers-btn tools-btn" id="btn-tools" aria-expanded="false" aria-controls="tools-dropdown" aria-label="Tools" title="Tools"><svg width="22" height="22" viewBox="-0.5 -0.5 25 25" fill="none" stroke="currentColor" stroke-width="2.2667" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(1.500 1.525) scale(0.9024) rotate(-45 12 12)"><rect x="10.3" y="5.2" width="3.4" height="21" rx="1.7"/><path d="M9.8 1.4 L6.2 0.2 Q4.0 3.0 5.2 7.0 L9.8 5.0"/><path d="M14.2 1.5 L18.2 2.0 Q20.2 2.5 20.5 4.8 L18.8 4.8 Q18.5 4.0 17.6 4.0 L14.2 4.2"/><rect x="9.8" y="0.6" width="4.4" height="5" rx="1"/></g></svg><span>Tools</span><span class="tools-dot" id="tools-status-dot" hidden></span></button></div>
+<div class="tools-dropdown" id="tools-dropdown" role="menu" aria-label="Tools" hidden></div>
 <div class="account-panel" id="account-panel" role="dialog" aria-label="Account and Sync" hidden></div>
 <div class="searchpanel" id="searchpanel" hidden></div>
 <div class="drawer" id="drawer" hidden></div>
@@ -2583,7 +2593,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
 (function () {
   'use strict';
   var ATLAS_VERSION = '1.3.2';
-  var ATLAS_BUILD = '22';
+  var ATLAS_BUILD = '23';
   var ATLAS_SYNC_CONFIG = {
     SUPABASE_URL: 'https://ibhjlpxakpalwapypkhz.supabase.co',
     SUPABASE_ANON_KEY: 'sb_publishable_Vuv-54W-ck9GpAhXvL2lrA_lNGX6qeq'
@@ -5810,7 +5820,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     var d = document.getElementById('drawer');
     var groups = [];
     DEFS.forEach(function (def) { if (groups.indexOf(def.group) < 0) groups.push(def.group); });
-    var h = '<div class="dtop"><div class="dhead"><strong>Layers &amp; Legend</strong><button type="button" class="close" id="drawer-close" aria-label="Close layers">&times;</button></div>' +
+    var h = '<div class="dtop"><div class="dhead"><strong>Layers</strong><button type="button" class="close" id="drawer-close" aria-label="Close layers">&times;</button></div>' +
       '<div class="dbtns"><button type="button" class="btn alt" id="lyr-default">Default</button><button type="button" class="btn alt" id="lyr-all">All</button><button type="button" class="btn alt" id="lyr-none">None</button></div></div><div class="dscroll">';
     h += '<div class="cl-group-hd map-layers-hd"><span>Map Layers</span></div>';
     groups.forEach(function (g, gi) {
@@ -5902,8 +5912,8 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     var p = document.getElementById('stylepanel');
     if (!p) return;
     var check = '<span class="chk" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 7.4l2.6 2.6L11 4.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
-    var h = '<div class="dhead"><strong>Map Style</strong><button type="button" class="close" id="stylepanel-close" aria-label="Close Map Style">&times;</button></div>';
-    h += '<div class="stylegrid" role="radiogroup" aria-label="Map Style">';
+    var h = '<div class="dhead"><strong>Basemap</strong><button type="button" class="close" id="stylepanel-close" aria-label="Close Basemap">&times;</button></div>';
+    h += '<div class="stylegrid" role="radiogroup" aria-label="Basemap">';
     [['topo', 'Topo'], ['sat', 'Satellite'], ['simple', 'Simple'], ['usgs', 'USGS']].forEach(function (c) {
       h += '<button type="button" class="stylecard" role="radio" aria-checked="false" data-card="' + c[0] + '">';
       h += '<span class="thumb"><img src="' + STYLE_THUMBS[c[0] === 'topo' ? 'terrain' : (c[0] === 'simple' ? 'simple' : (c[0] === 'usgs' ? 'topo' : c[0]))] + '" alt="" decoding="async">' + check + '</span>';
@@ -10101,6 +10111,40 @@ function loadApprovedMapSprites(m) {
   }
   function clGeomButtonLabel(kind) { return kind === 'pin' ? 'Move Pin' : (kind === 'line' ? 'Edit Line' : 'Edit Shape'); }
 
+  var CL_COORD_FMT_KEY = 'atlas_coord_fmt';
+  function clGetCoordFmt() {
+    try {
+      var v = localStorage.getItem(CL_COORD_FMT_KEY);
+      if (v === 'DD' || v === 'DDM' || v === 'USNG') return v;
+    } catch (_) {}
+    return 'DD';
+  }
+  function clSetCoordFmt(v) {
+    if (v !== 'DD' && v !== 'DDM' && v !== 'USNG') return;
+    try { localStorage.setItem(CL_COORD_FMT_KEY, v); } catch (_) {}
+  }
+  function clFormatCoord(lat, lon, fmt) {
+    if (fmt === 'DDM') return fmtDDM(lat, lon);
+    if (fmt === 'USNG') return fmtUSNG(lat, lon);
+    return fmtDD(lat, lon);
+  }
+  function clPinLocHtml(lat, lon, elevFeet) {
+    var fmt = clGetCoordFmt();
+    var cStr = clFormatCoord(lat, lon, fmt);
+    var fmts = ['DD', 'DDM', 'USNG'];
+    var chips = fmts.map(function (f) {
+      var on = f === fmt;
+      return '<button type="button" class="cl-ed-fmt' + (on ? ' sel' : '') + '" data-cl-coordfmt="' + f + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + f + '</button>';
+    }).join('');
+    var elevHtml = isFinite(elevFeet) ? '<div class="cl-ed-elev">' + Math.round(elevFeet).toLocaleString('en-US') + ' ft elevation</div>' : '';
+    return '<div class="cl-ed-loc">' +
+      '<div class="cl-ed-loc-lbl">Location</div>' +
+      '<div class="cl-ed-loc-top"><span class="cl-ed-coord" id="cl-ed-coord">' + esc(cStr) + '</span>' +
+      '<button type="button" class="cl-ed-copy" id="cl-ed-copy">Copy</button></div>' +
+      '<div class="cl-ed-fmt-row">' + chips + '</div>' +
+      elevHtml + '</div>';
+  }
+
   clOpenEditor = function (opts) {
     var ed = document.getElementById('cl-editor');
     if (!ed) return;
@@ -10136,6 +10180,20 @@ function loadApprovedMapSprites(m) {
       opts.lineStyle = clNormLineStyle(opts.lineStyle);
     }
     var head = opts.mode === 'edit' ? 'Edit ' + clKindName(opts.kind) : (opts.kind === 'pin' ? 'New Pin' : 'Save ' + clKindName(opts.kind));
+    var pinLocHtml = '';
+    var pinLat = null, pinLon = null;
+    if (opts.kind === 'pin') {
+      var efLoc = opts.featId ? clFeatById(opts.featId) : null;
+      var c0 = (opts.coords && opts.coords[0]) || (efLoc && efLoc.coords && efLoc.coords[0]);
+      if (c0 && c0.length >= 2) {
+        pinLon = c0[0]; pinLat = c0[1];
+        var pElev = (efLoc && isFinite(efLoc.elevationFeet)) ? efLoc.elevationFeet : NaN;
+        if (!isFinite(pElev)) {
+          try { if (typeof elevAt === 'function') pElev = elevAt(pinLat, pinLon); } catch (_) {}
+        }
+        pinLocHtml = clPinLocHtml(pinLat, pinLon, pElev);
+      }
+    }
     var geomBtn = '';
     if (opts.mode === 'edit' && opts.featId) {
       geomBtn = '<button type="button" class="cl-geom-btn" id="cl-ed-geom"><span class="cl-geom-ico" aria-hidden="true">' +
@@ -10151,6 +10209,7 @@ function loadApprovedMapSprites(m) {
       (opts.kind !== 'pin' ? '<div class="cl-ed-row"><label class="pc-lbl cl-ed-layer">Line Style<span class="cl-ls-wrap"><span id="cl-ed-ls-prev">' + clLineStylePreviewSvg(opts.lineStyle, opts.color) + '</span><button type="button" id="cl-ed-linestyle" class="cl-select cl-ls-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Line Style"><span id="cl-ed-ls-name">' + esc(clLineStyleLabel(opts.lineStyle)) + '</span><span class="cl-ls-caret" aria-hidden="true">&#9662;</span></button></span></label></div>' : '') +
       '<div class="pc-lbl cl-ed-color">Color' + clSwatchesHtml(opts.color) + '</div>' +
       (opts.kind === 'pin' ? clShapePickerHtml(opts.shape, opts.color, opts.shapeTab) : '') +
+      pinLocHtml +
       geomBtn;
     ed.hidden = false;
     ed.setAttribute('aria-label', head);
@@ -10221,6 +10280,29 @@ function loadApprovedMapSprites(m) {
         if (clEditor.featId) renderPins();
       });
     });
+    if (opts.kind === 'pin' && pinLat !== null && pinLon !== null) {
+      Array.prototype.forEach.call(ed.querySelectorAll('[data-cl-coordfmt]'), function (fb) {
+        fb.addEventListener('click', function () {
+          var nf = fb.getAttribute('data-cl-coordfmt');
+          clSetCoordFmt(nf);
+          var cEl = document.getElementById('cl-ed-coord');
+          if (cEl) cEl.textContent = clFormatCoord(pinLat, pinLon, nf);
+          Array.prototype.forEach.call(ed.querySelectorAll('[data-cl-coordfmt]'), function (x) {
+            var on = x === fb;
+            x.classList.toggle('sel', on);
+            x.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+        });
+      });
+      var cpEd = document.getElementById('cl-ed-copy');
+      if (cpEd) cpEd.addEventListener('click', function () {
+        var btn = this;
+        var txt = clFormatCoord(pinLat, pinLon, clGetCoordFmt());
+        function done() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () { fallbackCopy(txt); done(); });
+        else { fallbackCopy(txt); done(); }
+      });
+    }
     var gb = document.getElementById('cl-ed-geom');
     if (gb) gb.addEventListener('click', function () {
       var draft = clCaptureEditorDraft();
