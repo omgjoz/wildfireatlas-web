@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Credits | Wildfire Atlas</title>
+<meta name="description" content="Map and data sources used by Wildfire Atlas.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://wildfireatlas.app/credits.html">
+<link rel="icon" href="/favicon.ico?v=charcoal-flame" sizes="16x16 32x32 48x48"><link rel="icon" href="/favicon.png?v=charcoal-flame" type="image/png" sizes="64x64"><link rel="icon" href="/favicon-32x32.png?v=charcoal-flame" type="image/png" sizes="32x32"><link rel="icon" href="/icon.svg?v=charcoal-flame" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=charcoal-flame" sizes="180x180">
+<script>(function(){var k='wa_theme',r=document.documentElement,m=window.matchMedia('(prefers-color-scheme: dark)'),chosen=null;try{chosen=localStorage.getItem(k)}catch(e){}function valid(t){return t==='light'||t==='dark'}if(!valid(chosen))chosen=null;function apply(){var t=chosen||(m.matches?'dark':'light');r.setAttribute('data-theme',t);var a=document.querySelectorAll('meta[name="theme-color"]');for(var i=0;i<a.length;i++)a[i].setAttribute('content',t==='dark'?'#0b0d12':'#ffffff')}apply();function change(){apply()}if(m.addEventListener)m.addEventListener('change',change);else if(m.addListener)m.addListener(change);window.addEventListener('storage',function(e){if(e.key===k||e.key===null){chosen=valid(e.newValue)?e.newValue:null;apply()}});window.addEventListener('pageshow',function(e){if(e.persisted){try{var t=localStorage.getItem(k);chosen=valid(t)?t:null}catch(err){}apply()}});document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.theme-toggle');if(!b)return;chosen=r.getAttribute('data-theme')==='dark'?'light':'dark';try{localStorage.setItem(k,chosen)}catch(err){}apply()})})();</script>
+<style>
+:root{color-scheme:light;--bg:#ffffff;--fg:#1d1d1f;--muted:#6e6e73;--line:#e5e5ea;--soft:#f5f5f7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b0d12;--fg:#f5f5f7;--muted:#98989d;--line:#262a33;--soft:#151821}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b0d12;--fg:#f5f5f7;--muted:#98989d;--line:#262a33;--soft:#151821}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{width:100%;max-width:740px;margin:0 auto;padding:0 24px}
+header{padding:20px 0 16px;border-bottom:1px solid var(--line)}
+.back{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:15px;color:var(--muted)}
+.back:hover{color:var(--fg)}
+.back img{width:26px;height:26px;object-fit:contain}
+main.wrap{flex:1;padding:28px 24px 48px}
+h1{margin:0 0 6px;font-size:clamp(28px,5vw,38px);line-height:1.12;letter-spacing:-0.02em}
+.sub{margin:0 0 24px;color:var(--muted);font-size:15px}
+.rel{padding:24px 0;border-top:1px solid var(--line)}
+.rel:first-of-type{border-top:none;padding-top:4px}
+.rel-hd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:10px}
+.rel h2{margin:0;font-size:21px;letter-spacing:-0.015em}
+.rel-date{color:var(--muted);font-size:14px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.9em;background:var(--soft);padding:1px 6px;border-radius:5px}
+footer{padding:24px 0 36px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:20px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--fg)}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;flex:0 0 34px;width:34px;height:34px;margin:0;padding:0;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--muted);cursor:pointer;transition:background-color .15s ease,color .15s ease,border-color .15s ease;-webkit-tap-highlight-color:transparent}
+.theme-toggle:hover{background:var(--soft);color:var(--fg)}
+.theme-toggle:focus-visible{outline:2px solid #F29124;outline-offset:3px;border-radius:50%}
+.theme-toggle svg{display:block;width:17px;height:17px}
+.theme-toggle .theme-sun{display:none}
+:root[data-theme="dark"] .theme-toggle .theme-moon{display:none}
+:root[data-theme="dark"] .theme-toggle .theme-sun{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .theme-toggle .theme-moon{display:none}:root:not([data-theme="light"]) .theme-toggle .theme-sun{display:block}}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+main p{margin:0 0 12px}
+.rel ul ul{margin-top:4px}
+main a{text-decoration:underline;text-underline-offset:2px}
+li{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="back" href="/"><img src="/mark.svg?v=121" alt=""><span>Wildfire Atlas</span></a>
+    <button class="theme-toggle" type="button" aria-label="Toggle light or dark mode" title="Toggle light or dark mode"><svg class="theme-moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg><svg class="theme-sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Credits</h1>
+  <p class="sub">Maps, data, and software used by Wildfire Atlas.</p>
+
+  <section class="rel">
+    <div class="rel-hd"><h2>Esri</h2></div>
+    <p>Powered by <a href="https://www.esri.com">Esri</a></p>
+    <ul>
+      <li><strong><a href="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer">Esri World Imagery</a>:</strong> Esri, Vantor, Earthstar Geographics, and the GIS User Community</li>
+      <li><strong><a href="https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer">Esri World Topo Map</a>:</strong> Esri, HERE, Garmin, Intermap, increment P Corp., GEBCO, USGS, FAO, NPS, NRCAN, GeoBase, IGN, Kadaster NL, Ordnance Survey, Esri Japan, METI, Esri China (Hong Kong), (c) OpenStreetMap contributors, and the GIS User Community</li>
+      <li><strong><a href="https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer">Esri World Transportation</a>:</strong> Esri, HERE, Garmin, (c) OpenStreetMap contributors</li>
+      <li><strong><a href="https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer">Esri World Boundaries and Places</a>:</strong> Esri, HERE, Garmin, (c) OpenStreetMap contributors, and the GIS user community</li>
+      <li><strong><a href="https://services.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer">Esri World Hillshade</a> and <a href="https://services.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade_Dark/MapServer">World Hillshade Dark</a>:</strong> Esri, Vantor, Airbus DS, USGS, NGA, NASA, CGIAR, N Robinson, NCEAS, NLS, OS, NMA, Geodatastyrelsen, Rijkswaterstaat, GSA, Geoland, FEMA, Intermap, and the GIS user community</li>
+    </ul>
+  </section>
+
+  <section class="rel">
+    <div class="rel-hd"><h2>OpenStreetMap and open map data</h2></div>
+    <ul>
+      <li>Street maps: <a href="https://openfreemap.org">OpenFreeMap</a>, <a href="https://openmaptiles.org/">&copy; OpenMapTiles</a>, and <a href="https://www.openstreetmap.org/copyright">&copy; OpenStreetMap contributors</a>.</li>
+      <li>Roads, trails, buildings, and other map features include data from <a href="https://www.openstreetmap.org/copyright">&copy; OpenStreetMap contributors</a>, available under the <a href="https://opendatacommons.org/licenses/odbl/">Open Database License</a>.</li>
+      <li>Small-scale shaded relief: <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</li>
+    </ul>
+  </section>
+
+  <section class="rel">
+    <div class="rel-hd"><h2>Federal maps and data</h2></div>
+    <ul>
+      <li><strong><a href="https://www.usgs.gov/programs/national-geospatial-program/national-map">USGS The National Map</a>:</strong> Topographic maps and satellite imagery, including saved offline maps.</li>
+      <li><strong><a href="https://www.usgs.gov/3d-elevation-program">USGS 3D Elevation Program (3DEP)</a>:</strong> Elevation, lidar, terrain shading, and contour data. United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.</li>
+      <li><strong><a href="https://www.mrlc.gov/">National Land Cover Database (NLCD)</a>:</strong> Land cover data from the U.S. Geological Survey and the Multi-Resolution Land Characteristics Consortium.</li>
+      <li><strong><a href="https://www.usgs.gov/national-hydrography">USGS National Hydrography</a>:</strong> Lakes, ponds, streams, and creeks.</li>
+      <li><strong><a href="https://www.fs.usda.gov/">USDA Forest Service</a>:</strong> Trails, recreation areas, and campsites.</li>
+      <li><strong>U.S. Department of Transportation:</strong> <a href="https://www.bts.gov/ntad">National Transportation Atlas Database</a> and <a href="https://www.fhwa.dot.gov/bridge/nbi.cfm">National Bridge Inventory</a>. Pipeline information includes data from the <a href="https://www.npms.phmsa.dot.gov/">National Pipeline Mapping System</a>.</li>
+      <li><strong>Other federal sources:</strong> Federal Emergency Management Agency (FEMA), Homeland Infrastructure Foundation-Level Data (HIFLD), U.S. Environmental Protection Agency Facility Registry Service, and National Center for Education Statistics.</li>
+    </ul>
+  </section>
+
+  <section class="rel">
+    <div class="rel-hd"><h2>State, county, and local maps and data</h2></div>
+    <ul>
+      <li><strong><a href="https://bouldercounty.gov/">Boulder County</a>:</strong> Boulder County GIS, Boulder County Assessor, and Boulder County Parks and Open Space. Addresses, buildings, roads, boundaries, and trails.</li>
+      <li><strong><a href="https://www.gilpincounty.org/">Gilpin County</a>:</strong> Gilpin County GIS and Gilpin County Public Safety GIS. Addresses, buildings, roads, trails, and boundaries.</li>
+      <li><strong>Boulder and Gilpin Counties:</strong> County parcel and property line data.</li>
+      <li><strong>State of Colorado:</strong> Colorado Governor's Office of Information Technology (Colorado OIT) and Colorado Division of Oil and Public Safety.</li>
+      <li><strong>Local governments:</strong> Town of Nederland and City of Boulder Open Space and Mountain Parks.</li>
+      <li><strong>Local fire protection districts:</strong> Nederland Fire Protection District and neighboring fire protection districts.</li>
+      <li><strong>United Power:</strong> Electrical line information.</li>
+    </ul>
+  </section>
+
+  <section class="rel">
+    <div class="rel-hd"><h2>Software and search</h2></div>
+    <ul>
+      <li><a href="https://maplibre.org/">MapLibre</a> displays the interactive map.</li>
+      <li><a href="https://fonts.google.com/noto">Noto Sans</a> is used for map labels, under the SIL Open Font License.</li>
+      <li>Online address and place search uses Apple Maps.</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Wildfire Atlas&trade; is a trademark of <a href="https://iamit.app/">IamIT, LLC</a></span>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/support.html">Support</a>
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/roadmap.html">Roadmap</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
