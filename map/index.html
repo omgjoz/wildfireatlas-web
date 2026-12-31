@@ -2529,7 +2529,7 @@ body.theme-light .ap-privacy-link:hover { color: #0F172A; }
 .atlas-pop .pop-coords .cl-ed-fmt-row{margin-top:7px;}
 .pc-coords .pc-cycle .cl-ed-fmt-row{margin-top:5px;}
 
-.coord-cycle{cursor:pointer;overflow:visible;text-overflow:clip;white-space:pre-wrap;overflow-wrap:anywhere;}
+.coord-cycle{cursor:pointer;overflow:visible;text-overflow:clip;white-space:nowrap;overflow-wrap:anywhere;}
 
 #cl-editor .cl-ed-elev{margin-top:13px;}
 .pc-coords .pc-cycle{margin-bottom:7px;}
@@ -2701,7 +2701,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
 (function () {
   'use strict';
   var ATLAS_VERSION = '1.3.4';
-  var ATLAS_BUILD = '25';
+  var ATLAS_BUILD = '26';
   var ATLAS_SYNC_CONFIG = {
     SUPABASE_URL: 'https://ibhjlpxakpalwapypkhz.supabase.co',
     SUPABASE_ANON_KEY: 'sb_publishable_Vuv-54W-ck9GpAhXvL2lrA_lNGX6qeq'
@@ -3399,13 +3399,15 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       ctx.font = style.fontWeight + ' ' + base + 'px ' + style.fontFamily;
       ctx.letterSpacing = style.letterSpacing === 'normal' ? '0px' : style.letterSpacing;
       var needed = ctx.measureText(full).width;
-      if (full.indexOf("'") < 0 && needed <= available) return;
-      var comma = full.indexOf(',');
-      if (comma >= 0) {
-        el.textContent = full.slice(0, comma) + ',\n' + full.slice(comma + 1).trim();
-      } else {
-        var parts = full.split(' ');
-        if (parts.length === 4) el.textContent = parts.slice(0, 2).join(' ') + '\n' + parts.slice(2).join(' ');
+      if (needed <= available) return;
+      var size = base;
+      var min = base * 0.75;
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      while (size > min) {
+        size = Math.max(min, size - 0.1);
+        el.style.fontSize = size.toFixed(2) + 'px';
+        if (range.getBoundingClientRect().width <= el.getBoundingClientRect().width) break;
       }
     });
   }
@@ -3447,13 +3449,10 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
   function popupCoordsHtml(ll, isLz) {
     if (!ll || ll.length < 2 || !isFinite(ll[0]) || !isFinite(ll[1])) return '';
     var lat = Number(ll[1]), lon = Number(ll[0]);
-    // iOS landing zone cards always show DDM (aviation standard) and DD.
-    var readout = isLz
-      ? '<div class="pop-lz-lines"><span class="cl-ed-coord" data-pop-coord>' + esc(fmtDDM(lat, lon)) + '</span><span class="cl-ed-coord pop-lz-sub" data-pop-coord-dd>' + esc(fmtDD(lat, lon)) + '</span></div>'
-      : cycleCoordHtml(lat, lon);
-    return '<div class="pop-coords" data-pop-lat="' + lat + '" data-pop-lon="' + lon + '"' + (isLz ? ' data-pop-lz="1"' : '') + '>' +
+    var readout = cycleCoordHtml(lat, lon);
+    return '<div class="pop-coords" data-pop-lat="' + lat + '" data-pop-lon="' + lon + '">' +
       '<div class="cl-ed-loc-top">' + readout + '<button type="button" class="cl-ed-copy" data-pop-copy>Copy</button></div>' +
-      (isLz ? '' : coordChipsHtml()) +
+      coordChipsHtml() +
       '</div>';
   }
   function wirePopupCoords(popup) {
@@ -3466,12 +3465,11 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     if (!box) return;
     var lat = parseFloat(box.getAttribute('data-pop-lat'));
     var lon = parseFloat(box.getAttribute('data-pop-lon'));
-    var isLz = box.getAttribute('data-pop-lz') === '1';
     if (!isFinite(lat) || !isFinite(lon)) return;
     var cp = box.querySelector('[data-pop-copy]');
     if (cp) cp.addEventListener('click', function () {
       var btn = this;
-      var txt = isLz ? (fmtDDM(lat, lon) + ' / ' + fmtDD(lat, lon)) : clFormatCoord(lat, lon, clGetCoordFmt());
+      var txt = clFormatCoord(lat, lon, clGetCoordFmt());
       function done() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); }
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () { fallbackCopy(txt); done(); });
       else { fallbackCopy(txt); done(); }
